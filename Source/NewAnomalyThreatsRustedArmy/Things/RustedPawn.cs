@@ -5,7 +5,6 @@ using Ionic.Zlib;
 using JetBrains.Annotations;
 using KTrie;
 using LudeonTK;
-using NVorbis.NAudioSupport;
 using RimWorld;
 using RimWorld.BaseGen;
 using RimWorld.IO;
@@ -13,7 +12,6 @@ using RimWorld.Planet;
 using RimWorld.QuestGen;
 using RimWorld.SketchGen;
 using RimWorld.Utility;
-using RuntimeAudioClipLoader;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -27,8 +25,6 @@ using System.Net.NetworkInformation;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using System.Runtime.Remoting.Activation;
-using System.Runtime.Remoting.Messaging;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -69,7 +65,20 @@ namespace NAT
 			return level;
 		}
 	}
-	public class RustedPawn : Pawn
+
+    public class RustedTurret : RustedPawn, ICapacityAffect
+    {
+        public float AffectCapacity(float level, HediffSet diffSet, PawnCapacityDef capacity, ref List<PawnCapacityUtility.CapacityImpactor> impactors)
+        {
+            if (capacity == PawnCapacityDefOf.Moving)
+            {
+                return Mathf.Max(level, 0.35f);
+            }
+            return level;
+        }
+    }
+
+    public class RustedPawn : Pawn
 	{
 		public Need_RustRest restNeed;
 

@@ -6,7 +6,7 @@ using Ionic.Zlib;
 using JetBrains.Annotations;
 using KTrie;
 using LudeonTK;
-using NVorbis.NAudioSupport;
+ 
 using RimWorld;
 using RimWorld.BaseGen;
 using RimWorld.IO;
@@ -14,7 +14,7 @@ using RimWorld.Planet;
 using RimWorld.QuestGen;
 using RimWorld.SketchGen;
 using RimWorld.Utility;
-using RuntimeAudioClipLoader;
+ 
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -120,7 +120,7 @@ namespace NAT
 					AnomalyIncidentUtility.PawnShardOnDeath(list.RandomElement());
 				}
 				raiders.AddRange(list);
-				LordMaker.MakeNewLord(Faction.OfEntities, new LordJob_RustedArmy(RCellFinder.FindSiegePositionFrom(list[0].PositionHeld, map), stageThenAttack ? Rand.Range(10000, 30000) : -1), map, list);
+				LordMaker.MakeNewLord(Faction.OfEntities, new LordJob_RustedArmy(RCellFinder.FindSiegePositionFrom(list[0].PositionHeld, map), stageThenAttack ? Rand.Range(10000, 30000) : -1, canFlee: true), map, list);
 			}
             if (sendLetter)
             {

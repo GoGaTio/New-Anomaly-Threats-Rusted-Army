@@ -24,6 +24,14 @@ namespace NAT
 {
 	public class DamageWorker_RustedBomb : DamageWorker_AddInjury
 	{
+		public override DamageResult Apply(DamageInfo dinfo, Thing thing)
+		{
+			if(dinfo.IntendedTarget == thing || dinfo.Instigator?.HostileTo(thing) == true)
+			{
+				return base.Apply(dinfo, thing);
+			}
+			return new DamageResult();
+		}
 		protected override void ExplosionDamageThing(Explosion explosion, Thing t, List<Thing> damagedThings, List<Thing> ignoredThings, IntVec3 cell)
 		{
 			if(t == explosion.instigator)

@@ -17,6 +17,10 @@ namespace NAT
 			{
 				return pawn.CurJob;
 			}
+			if (pawn.CurJob?.forceSleep == true || pawn.canBeDormant?.Awake == false)
+			{
+				return null;
+			}
 			int ticksGame = Find.TickManager.TicksGame;
 			if (ticksGame - pawn.spawnedTick < 600 || ticksGame - pawn.mindState.lastHarmTick < 1200)
 			{
@@ -31,7 +35,7 @@ namespace NAT
 				return null;
 			}
 			string name = pawn.lord?.CurLordToil?.GetType().Name;
-			if (name != null && (name.Contains("ExitMap") || name.Contains("Flee")))
+			if (name != null && (name.Contains("ExitMap") || name.Contains("Flee") || name.Contains("Sleep")))
 			{
 				return null;
 			}

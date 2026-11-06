@@ -26,7 +26,7 @@ using Ionic.Zlib;
 using JetBrains.Annotations;
 using KTrie;
 using LudeonTK;
-using NVorbis.NAudioSupport;
+ 
 using RimWorld;
 using RimWorld.BaseGen;
 using RimWorld.IO;
@@ -34,7 +34,7 @@ using RimWorld.Planet;
 using RimWorld.QuestGen;
 using RimWorld.SketchGen;
 using RimWorld.Utility;
-using RuntimeAudioClipLoader;
+ 
 using Unity.Burst;
 using Unity.Collections;
 using Unity.Jobs;
@@ -138,6 +138,45 @@ namespace NAT
 		public override bool AllowActivation(Lord lord, TriggerSignal signal)
 		{
 			return Trigger_VictoryRust.Victory(lord.Map);
+		}
+	}
+
+	public class Trigger_FleeRust : Trigger
+	{
+		public Trigger_FleeRust()
+		{
+		}
+
+		private static SimpleCurve FleeChance = new SimpleCurve
+		{
+			new CurvePoint(0f, 1f),
+			new CurvePoint(0.2f, 0.5f),
+			new CurvePoint(0.3f, 0f)
+		};
+
+		public override bool ActivateOn(Lord lord, TriggerSignal signal)
+		{
+			if (signal.condition != PawnLostCondition.Vanished && (signal.type == TriggerSignalType.PawnLost || signal.type == TriggerSignalType.BuildingLost))
+			{
+				float score = 0;
+				foreach(Pawn pawn in lord.ownedPawns)
+				{
+					if(pawn.kindDef.isBoss) return false;
+					if (!pawn.kindDef.isFighter) continue;
+					score += pawn.health.summaryHealth.SummaryHealthPercent;
+					if(score > 5)
+					{
+						return false;
+					}
+				}
+				float chance = FleeChance.Evaluate(score / (float)lord.numPawnsEverGained);
+				Log.Message("Tried fleeing with " + chance.ToStringPercent() + " chance");
+				if (Rand.Chance(chance))
+				{
+					return true;
+				}
+			}
+			return false;
 		}
 	}
 }

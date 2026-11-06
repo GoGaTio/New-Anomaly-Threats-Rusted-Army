@@ -6,7 +6,6 @@ using Ionic.Zlib;
 using JetBrains.Annotations;
 using KTrie;
 using LudeonTK;
-using NVorbis.NAudioSupport;
 using RimWorld;
 using RimWorld.BaseGen;
 using RimWorld.IO;
@@ -14,7 +13,6 @@ using RimWorld.Planet;
 using RimWorld.QuestGen;
 using RimWorld.SketchGen;
 using RimWorld.Utility;
-using RuntimeAudioClipLoader;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -28,7 +26,6 @@ using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using System.Runtime.Remoting.Messaging;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -117,7 +114,21 @@ namespace NAT.Rusts
 		}
 	}
 
-	[HarmonyPatch(typeof(CompAIUsablePack), "CanOpportunisticallyUseNow")]
+    [HarmonyPatch(typeof(Pawn), nameof(Pawn.CurrentEffectiveVerb), MethodType.Getter)]
+    public class Patch_CurrentEffectiveVerb
+    {
+
+        [HarmonyPostfix]
+        public static void Postfix(ref Verb __result, Pawn __instance)
+        {
+            if (__result?.verbProps?.onlyManualCast == true && __instance is RustedPawn && __instance.Faction == Faction.OfPlayerSilentFail)
+            {
+                __result = __instance.TryGetAttackVerb(null, false);
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(CompAIUsablePack), "CanOpportunisticallyUseNow")]
 	public class Patch_AIUSablePack
 	{
 		[HarmonyPostfix]
@@ -442,7 +453,22 @@ namespace NAT.Rusts
 		}
 	}
 
-	[HarmonyPatch(typeof(Pawn), nameof(Pawn.DropAndForbidEverything))]
+    [HarmonyPatch(typeof(FoodUtility))]
+    [HarmonyPatch(nameof(FoodUtility.WillIngestFromInventoryNow))]
+    public class Patch_WillIngestFromInventoryNow
+    {
+        [HarmonyPostfix]
+        public static void Postfix(Pawn pawn, Thing inv, ref bool __result)
+        {
+            if (!__result) return;
+            if (pawn is RustedPawn rust)
+            {
+                __result = false;
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(Pawn), nameof(Pawn.DropAndForbidEverything))]
 	public class Patch_DropAndForbidEverything
 	{
 		[HarmonyPrefix]
@@ -535,4 +561,32 @@ namespace NAT.Rusts
 			}
 		}
 	}
+
+    [HarmonyPatch(typeof(JobGiver_DropUnusedInventory), nameof(JobGiver_DropUnusedInventory.ShouldKeepDrugInInventory))]
+    public class Patch_ShouldKeepDrugInInventory
+    {
+        [HarmonyPostfix]
+        public static void Postfix(Pawn pawn, Thing drug, ref bool __result)
+        {
+            if (__result) return;
+            if (drug.HasComp<CompUsableByRust>())
+            {
+                __result = true;
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(PawnUtility), nameof(PawnUtility.CanPickUp))]
+    public class Patch_CanPickUp
+    {
+        [HarmonyPostfix]
+        public static void Postfix(Pawn pawn, ThingDef thingDef, ref bool __result)
+        {
+            if (__result) return;
+            if (thingDef.HasComp<CompUsableByRust>())
+            {
+                __result = true;
+            }
+        }
+    }
 }

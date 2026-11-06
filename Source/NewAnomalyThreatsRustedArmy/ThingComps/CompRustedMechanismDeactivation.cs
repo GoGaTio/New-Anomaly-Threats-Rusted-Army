@@ -31,7 +31,7 @@ using UnityEngine.SceneManagement;
 
 namespace NAT
 {
-	public class CompProperties_RustedMechanismDeactivation : CompProperties_Interactable
+	/*public class CompProperties_RustedMechanismDeactivation : CompProperties_Interactable
 	{
 		public int shardsRequired = 1;
 
@@ -121,5 +121,5 @@ namespace NAT
 		{
 			return null;
 		}
-	}
+	}*/
 }

@@ -5,7 +5,7 @@ using Ionic.Zlib;
 using JetBrains.Annotations;
 using KTrie;
 using LudeonTK;
-using NVorbis.NAudioSupport;
+ 
 using RimWorld;
 using RimWorld.BaseGen;
 using RimWorld.IO;
@@ -13,7 +13,7 @@ using RimWorld.Planet;
 using RimWorld.QuestGen;
 using RimWorld.SketchGen;
 using RimWorld.Utility;
-using RuntimeAudioClipLoader;
+ 
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -91,7 +91,7 @@ namespace NAT
 		{
 			StateGraph stateGraph = new StateGraph();
 			LordToil_DefendPoint lordToil_DefendStructure = (LordToil_DefendPoint)(stateGraph.StartingToil = new LordToil_DefendPoint(structure.Position, wanderRadius: wanderRadius, defendRadius: defendRadius));
-			LordToil_AssaultColonyRust lordToil_AssaultColony = new LordToil_AssaultColonyRust(attackDownedIfStarving: true)
+			LordToil_AssaultColonyRust lordToil_AssaultColony = new LordToil_AssaultColonyRust()
 			{
 				useAvoidGrid = true
 			};

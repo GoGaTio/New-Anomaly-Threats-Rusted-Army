@@ -5,7 +5,7 @@ using Ionic.Zlib;
 using JetBrains.Annotations;
 using KTrie;
 using LudeonTK;
-using NVorbis.NAudioSupport;
+ 
 using RimWorld;
 using RimWorld.BaseGen;
 using RimWorld.IO;
@@ -13,7 +13,7 @@ using RimWorld.Planet;
 using RimWorld.QuestGen;
 using RimWorld.SketchGen;
 using RimWorld.Utility;
-using RuntimeAudioClipLoader;
+ 
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -57,15 +57,11 @@ namespace NAT
 {
 	public class LordJob_RustedArmy : LordJob
 	{
-		private bool canKidnap = true;
-
-		private bool canTimeoutOrFlee = true;
+		private bool canFlee = true;
 
 		private IntVec3 stageLoc;
 
 		public bool canLeave = true;
-
-		private bool breachers;
 
 		private bool canPickUpOpportunisticWeapons;
 
@@ -83,38 +79,27 @@ namespace NAT
 
 		public LordJob_RustedArmy(SpawnedPawnParams parms)
 		{
-			canKidnap = false;
-			canTimeoutOrFlee = false;
+			canFlee = false;
 			canLeave = false;
 		}
 
-		public LordJob_RustedArmy(IntVec3 stageLoc, int stageTicks, bool waitForever = false, bool canLeave = true, bool breachers = false, bool canPickUpOpportunisticWeapons = false)
+		public LordJob_RustedArmy(IntVec3 stageLoc, int stageTicks, bool waitForever = false, bool canLeave = true, bool canFlee = false, bool canPickUpOpportunisticWeapons = false)
 		{
 			this.stageLoc = stageLoc;
 			this.stageTicks = stageTicks;
 			this.canLeave = canLeave;
-			this.breachers = breachers;
 			this.canPickUpOpportunisticWeapons = canPickUpOpportunisticWeapons;
 			this.waitForever = waitForever;
+			this.canFlee = canFlee;
 		}
 
 		public override StateGraph CreateGraph()
 		{
 			StateGraph stateGraph = new StateGraph();
 			List<LordToil> list = new List<LordToil>();
-			LordToil lordToil = null;
+			LordToil lordToil = new LordToil_AssaultColonyRust(canPickUpOpportunisticWeapons);
 			LordToil_StageRust lordToil_Stage = null;
-			if (breachers)
-			{
-				lordToil = new LordToil_AssaultColonyBreaching();
-				stateGraph.AddToil(lordToil);
-				list.Add(lordToil);
-			}
-			else
-			{
-				lordToil = new LordToil_AssaultColonyRust(attackDownedIfStarving: false, canPickUpOpportunisticWeapons);
-				stateGraph.AddToil(lordToil);
-			}
+			stateGraph.AddToil(lordToil);
 			if (waitForever || stageTicks > 0)
 			{
 				lordToil_Stage = new LordToil_StageRust(stageLoc);
@@ -151,7 +136,40 @@ namespace NAT
 				transition5.AddPreAction(new TransitionAction_Message("MessageRaidersSatisfiedLeaving".Translate("NAT_RustedSoldiers".Translate().CapitalizeFirst(), "NAT_RustedArmy".Translate())));
 				stateGraph.AddTransition(transition5);
 			}
-
+			if (canLeave)
+			{
+				LordToil_DanceRust lordToil_DanceVictory = new LordToil_DanceRust();
+				lordToil_DanceVictory.useAvoidGrid = true;
+				stateGraph.AddToil(lordToil_DanceVictory);
+				Transition transition3 = new Transition(lordToil, lordToil_DanceVictory);
+				transition3.AddTrigger(new Trigger_VictoryRust());
+				stateGraph.AddTransition(transition3);
+				Transition transition4 = new Transition(lordToil_DanceVictory, lordToil);
+				transition4.AddTrigger(new Trigger_PawnHarmed());
+				stateGraph.AddTransition(transition4);
+				LordToil_ExitMapRust lordToil_ExitMap = new LordToil_ExitMapRust(LocomotionUrgency.Jog, canDig: false, interruptCurrentJob: true);
+				lordToil_ExitMap.useAvoidGrid = true;
+				stateGraph.AddToil(lordToil_ExitMap);
+				Transition transition5 = new Transition(lordToil_DanceVictory, lordToil_ExitMap);
+				Trigger_TicksPassed trigger_TicksPassed = new Trigger_TicksPassed(3000);
+				trigger_TicksPassed.WithFilter(new TriggerFilter_VictoryRust());
+				transition5.AddTrigger(trigger_TicksPassed);
+				transition5.AddPreAction(new TransitionAction_Message("MessageRaidersSatisfiedLeaving".Translate("NAT_RustedSoldiers".Translate().CapitalizeFirst(), "NAT_RustedArmy".Translate())));
+				stateGraph.AddTransition(transition5);
+			}
+			if (canFlee && lord.Map.CanEverExit)
+			{
+				LordToil_FleeRust lordToil_Flee = new LordToil_FleeRust(LocomotionUrgency.Sprint, true, true);
+				lordToil_Flee.useAvoidGrid = true;
+				for (int i = 0; i < stateGraph.lordToils.Count; i++)
+				{
+					Transition transition = new Transition(stateGraph.lordToils[i], lordToil_Flee);
+					transition.AddPreAction(new TransitionAction_Message("MessageFightersFleeing".Translate("NAT_RustedSoldiers".Translate().CapitalizeFirst(), "NAT_RustedArmy".Translate())));
+					transition.AddTrigger(new Trigger_FleeRust());
+					stateGraph.AddTransition(transition, highPriority: true);
+				}
+				stateGraph.AddToil(lordToil_Flee);
+			}
 			return stateGraph;
 		}
 
@@ -160,10 +178,8 @@ namespace NAT
 			Scribe_Values.Look(ref stageLoc, "stageLoc");
 			Scribe_Values.Look(ref fractionLostToAssault, "fractionLostToAssault", defaultValue: 0.05f);
 			Scribe_Values.Look(ref waitForever, "waitForever", defaultValue: false);
-			Scribe_Values.Look(ref canKidnap, "canKidnap", defaultValue: true);
-			Scribe_Values.Look(ref canTimeoutOrFlee, "canTimeoutOrFlee", defaultValue: true);
+			Scribe_Values.Look(ref canFlee, "canFlee", defaultValue: false);
 			Scribe_Values.Look(ref canLeave, "canLeave", defaultValue: true);
-			Scribe_Values.Look(ref breachers, "breaching", defaultValue: false);
 			Scribe_Values.Look(ref canPickUpOpportunisticWeapons, "canPickUpOpportunisticWeapons", defaultValue: false);
 		}
 	}

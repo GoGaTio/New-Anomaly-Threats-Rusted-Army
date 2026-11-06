@@ -23,6 +23,8 @@ namespace NAT
 
 		public bool allowMechanitorRusts = false;
 
+		public bool showRustsInColonistsBar = false;
+
 		public override void DoSettings(Rect inRect)
 		{
 			Listing_Standard listingStandard = new Listing_Standard();
@@ -35,7 +37,17 @@ namespace NAT
 				Messages.Message(NewAnomalyThreatsUtility.NeedGameRestart, MessageTypeDefOf.SilentInput, false);
 				allowMechanitorRusts = flag;
 			}
-			listingStandard.End();
+            bool flag2 = showRustsInColonistsBar;
+            listingStandard.CheckboxLabeled("NAT_Setting_ShowRustsInColonistsBar".Translate(), ref flag2, "NAT_Setting_ShowRustsInColonistsBar_Desc".Translate());
+            if (flag2 != showRustsInColonistsBar)
+            {
+				if (Current.ProgramState == ProgramState.Playing)
+				{
+                    Find.ColonistBar.MarkColonistsDirty();
+                }
+                showRustsInColonistsBar = flag2;
+            }
+            listingStandard.End();
 		}
 
 		public override string SettingsName => "Rusted Army";
@@ -44,6 +56,7 @@ namespace NAT
 		{
 			Scribe_Values.Look(ref showGearTabOnEnemies, "showGearTabOnEnemies", defaultValue: false);
 			Scribe_Values.Look(ref allowMechanitorRusts, "allowMechanitorRusts", defaultValue: false);
-		}
+            Scribe_Values.Look(ref showRustsInColonistsBar, "showRustsInColonistsBar", defaultValue: false);
+        }
 	}
 }

@@ -5,7 +5,7 @@ using Ionic.Zlib;
 using JetBrains.Annotations;
 using KTrie;
 using LudeonTK;
-using NVorbis.NAudioSupport;
+ 
 using RimWorld;
 using RimWorld.BaseGen;
 using RimWorld.IO;
@@ -13,7 +13,7 @@ using RimWorld.Planet;
 using RimWorld.QuestGen;
 using RimWorld.SketchGen;
 using RimWorld.Utility;
-using RuntimeAudioClipLoader;
+ 
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -84,9 +84,9 @@ namespace NAT
 			
 			LordToil_EscortRust lordToil_Escort = new LordToil_EscortRust(escortee, 10f);
 			stateGraph.AddToil(lordToil_Escort);
-			LordToil_AssaultColonyRust lordToil_Assault = new LordToil_AssaultColonyRust(false, false);
+			LordToil_AssaultColonyRust lordToil_Assault = new LordToil_AssaultColonyRust(false);
 			stateGraph.AddToil(lordToil_Assault);
-			LordToil_FleeRust lordToil_Flee = new LordToil_FleeRust(LocomotionUrgency.Jog, true, true);
+			LordToil_FleeRust lordToil_Flee = new LordToil_FleeRust(LocomotionUrgency.Sprint, true, true);
 			stateGraph.AddToil(lordToil_Flee);
 			list.Add(lordToil_Escort);
 			list.Add(lordToil_Assault);

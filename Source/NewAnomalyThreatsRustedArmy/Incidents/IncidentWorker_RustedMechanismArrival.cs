@@ -31,7 +31,7 @@ using UnityEngine.SceneManagement;
 
 namespace NAT
 {
-	public class IncidentWorker_RustedMechanismArrival : IncidentWorker, IAnomalyEvent
+	/*public class IncidentWorker_RustedMechanismArrival : IncidentWorker, IAnomalyEvent
 	{
 		public Def Def => def;
 
@@ -74,5 +74,5 @@ namespace NAT
 				return true;
 			});
 		}
-	}
+	}*/
 }

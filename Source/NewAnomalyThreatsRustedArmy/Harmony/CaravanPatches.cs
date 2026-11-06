@@ -27,7 +27,7 @@ using Ionic.Zlib;
 using JetBrains.Annotations;
 using KTrie;
 using LudeonTK;
-using NVorbis.NAudioSupport;
+ 
 using RimWorld;
 using RimWorld.BaseGen;
 using RimWorld.IO;
@@ -35,7 +35,7 @@ using RimWorld.Planet;
 using RimWorld.QuestGen;
 using RimWorld.SketchGen;
 using RimWorld.Utility;
-using RuntimeAudioClipLoader;
+ 
 using Unity.Burst;
 using Unity.Collections;
 using Unity.Jobs;
@@ -56,6 +56,19 @@ using HarmonyLib;
 
 namespace NAT.Rusts
 {
+    [HarmonyPatch(typeof(CaravanUIUtility), "AddPawnsSections")]
+    public class Patch_AddCaravanSection
+    {
+        [HarmonyPostfix]
+        public static void Postfix(TransferableOneWayWidget widget, List<TransferableOneWay> transferables)
+        {
+            IEnumerable<TransferableOneWay> source = transferables.Where((TransferableOneWay x) => x.ThingDef.category == ThingCategory.Pawn);
+            if (source.Any((TransferableOneWay x) => x.AnyThing is RustedPawn))
+            {
+                widget.AddSection("NAT_RustedSoldiers".Translate().CapitalizeFirst(), source.Where((TransferableOneWay x) => x.AnyThing is RustedPawn rust && rust.Controllable));
+            }
+        }
+    }
 
     [HarmonyPatch(typeof(MapPawns), nameof(MapPawns.AnyPawnBlockingMapRemoval), MethodType.Getter)]
     public class Patch_AnyPawnBlockingMapRemoval
@@ -75,49 +88,57 @@ namespace NAT.Rusts
         }
     }
 
-	[HarmonyPatch(typeof(TransportersArrivalActionUtility), nameof(TransportersArrivalActionUtility.AnyNonDownedColonist))]
-	public static class Patch_TransportersArrivalActionUtility
-	{
-        [HarmonyPrefix]
-        public static void Postfix(IEnumerable<IThingHolder> pods, ref bool __result)
+    /*[HarmonyPatch(typeof(Site), "ShouldRemoveMapNow")]
+    public class Patch_DontRemoveMap
+    {
+
+        [HarmonyPostfix]
+        public static bool Postfix(bool alsoRemoveWorldObject, ref bool __result, Site __instance)
         {
-			if (!__result) return;
-			foreach (IThingHolder pod in pods)
-			{
-				ThingOwner directlyHeldThings = pod.GetDirectlyHeldThings();
-				for (int i = 0; i < directlyHeldThings.Count; i++)
-				{
-					if (directlyHeldThings[i] is RustedPawn rust && rust.EverControllable && !rust.Downed)
-					{
-						__result = true;
-						return;
-					}
-				}
-			}
-		}
+            foreach (Pawn pawn in __instance.Map.mapPawns.AllPawnsSpawned)
+            {
+                if (pawn is RustedPawn rust && rust.EverControllable)
+                {
+                    return false;
+                }
+            }
+            return __result;
+        }
+    }*/
+
+    [HarmonyPatch(typeof(Caravan_NeedsTracker), "TrySatisfyPawnNeeds")]
+    public class Patch_TrySatisfyPawnNeeds
+    {
+
+        [HarmonyPostfix]
+        public static void Postfix(Pawn pawn, int delta, Caravan_NeedsTracker __instance)
+        {
+            if (pawn is RustedPawn rust && !rust.Dead && !__instance.caravan.pather.MovingNow)
+            {
+                rust.restNeed?.TickResting();
+            }
+        }
     }
 
-	[HarmonyPatch(typeof(CompShuttle), nameof(CompShuttle.HasPilot), MethodType.Getter)]
-	public class Patch_HasPilot
-	{
+    [HarmonyPatch(typeof(Caravan), "CantMove", MethodType.Getter)]
+    public class Patch_CantMove
+    {
+        [HarmonyPostfix]
+        public static void Postfix(ref bool __result, Caravan __instance)
+        {
+            if (__result) return;
+            foreach (Pawn p in __instance.PawnsListForReading)
+            {
+                if (p is RustedPawn rust && rust.restNeed?.exhausted == true)
+                {
+                    __result = true;
+                    return;
+                }
+            }
+        }
+    }
 
-		[HarmonyPostfix]
-		public static void Postfix(ref bool __result, CompShuttle __instance)
-		{
-			if (__result) return;
-			ThingOwner innerContainer = __instance.Transporter.innerContainer;
-			for (int i = 0; i < innerContainer.Count; i++)
-			{
-				if (innerContainer[i] is RustedPawn rust && rust.EverControllable && rust.Comp.Props.isHumanlike)
-				{
-					__result = true;
-					return;
-				}
-			}
-		}
-	}
-
-	[HarmonyPatch(typeof(CaravanExitMapUtility), nameof(CaravanExitMapUtility.ExitMapAndJoinOrCreateCaravan))]
+    [HarmonyPatch(typeof(CaravanExitMapUtility), nameof(CaravanExitMapUtility.ExitMapAndJoinOrCreateCaravan))]
     public static class Patch_ExitMapAndJoinOrCreateCaravan
     {
         [HarmonyPrefix]
@@ -247,13 +268,13 @@ namespace NAT.Rusts
         }
     }
 
-    [HarmonyPatch(typeof(LordToil_PrepareCaravan_GatherItems), "UpdateAllDuties")]
+    [HarmonyPatch(typeof(LordToil_PrepareCaravan_GatherItems), nameof(LordToil_PrepareCaravan_GatherItems.UpdateAllDuties))]
     public static class Patch_LordToil_PrepareCaravan_GatherItems
     {
         public static FieldInfo meetingPoint = AccessTools.Field(typeof(LordToil_PrepareCaravan_GatherItems), "meetingPoint");
 
         [HarmonyPostfix]
-        public static void Postfix(LordToil_PrepareCaravan_GatherDownedPawns __instance)
+        public static void Postfix(LordToil_PrepareCaravan_GatherItems __instance)
         {
             for (int i = 0; i < __instance.lord.ownedPawns.Count; i++)
             {
@@ -266,7 +287,7 @@ namespace NAT.Rusts
         }
     }
 
-    [HarmonyPatch(typeof(LordToil_PrepareCaravan_GatherDownedPawns), "UpdateAllDuties")]
+    [HarmonyPatch(typeof(LordToil_PrepareCaravan_GatherDownedPawns), nameof(LordToil_PrepareCaravan_GatherDownedPawns.UpdateAllDuties))]
     public static class Patch_LordToil_PrepareCaravan_GatherDownedPawns
     {
         public static FieldInfo meetingPoint = AccessTools.Field(typeof(LordToil_PrepareCaravan_GatherDownedPawns), "meetingPoint");

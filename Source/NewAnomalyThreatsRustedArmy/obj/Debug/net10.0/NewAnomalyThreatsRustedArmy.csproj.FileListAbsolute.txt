@@ -1,0 +1,6 @@
+C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\NewAnomalyThreatsRustedArmy\Source\NewAnomalyThreatsRustedArmy\obj\Debug\net10.0\NewAnomalyThreatsRustedArmy.csproj.AssemblyReference.cache
+C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\NewAnomalyThreatsRustedArmy\Source\NewAnomalyThreatsRustedArmy\obj\Debug\net10.0\NewAnomalyThreatsRustedArmy.GeneratedMSBuildEditorConfig.editorconfig
+C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\NewAnomalyThreatsRustedArmy\Source\NewAnomalyThreatsRustedArmy\obj\Debug\net10.0\NewAnomalyThreatsRustedArmy.csproj.CoreCompileInputs.cache
+C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\NewAnomalyThreatsRustedArmy\1.6\Assemblies\net10.0\NewAnomalyThreatsRustedArmy.deps.json
+C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\NewAnomalyThreatsRustedArmy\1.6\Assemblies\net10.0\NewAnomalyThreatsRustedArmy.dll
+C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\NewAnomalyThreatsRustedArmy\Source\NewAnomalyThreatsRustedArmy\obj\Debug\net10.0\NewAnomalyThreatsRustedArmy.dll

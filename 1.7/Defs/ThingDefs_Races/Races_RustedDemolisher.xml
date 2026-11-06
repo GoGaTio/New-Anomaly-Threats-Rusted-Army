@@ -1,0 +1,237 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="NAT_BaseRustedPawn">
+    <defName>NAT_RustedDemolisher</defName>
+    <label>rusted demolisher</label>
+    <description>Bioferrite pieces shaped like tall human figure. This type of rusted creature is Rusted army elite unit, so has thicker armor and better combat skills than regular soldiers.</description>
+    <statBases>
+      <MoveSpeed>2.4</MoveSpeed>
+      <MarketValue>7000</MarketValue>
+      <ArmorRating_Blunt>1.5</ArmorRating_Blunt>
+      <ArmorRating_Sharp>1.15</ArmorRating_Sharp>
+      <MinimumContainmentStrength>370</MinimumContainmentStrength>
+      <StaggerDurationFactor>0</StaggerDurationFactor>
+      <NAT_CoreDropChance>0</NAT_CoreDropChance>
+    </statBases>
+    <race>
+      <anomalyKnowledge>2</anomalyKnowledge>
+      <body>NAT_RustedGeneral</body>
+      <nameGenerator>NAT_NamerRustedGeneral</nameGenerator>
+      <thinkTreeConstant>NAT_RustedGeneralConstant</thinkTreeConstant>
+      <baseHealthScale>4</baseHealthScale>
+      <baseBodySize>3</baseBodySize>
+      <lifeStageAges>
+        <li>
+          <def>EntityFullyFormed</def>
+          <soundCall>NAT_Pawn_RustedOfficer_Call</soundCall>
+          <soundWounded>NAT_Pawn_RustedOfficer_Wounded</soundWounded>
+          <soundDeath>NAT_Pawn_RustedOfficer_Death</soundDeath>
+        </li>
+      </lifeStageAges>
+    </race>
+    <uiIconPath>Things/Pawn/NAT_RustedGeneral_Icon</uiIconPath>
+    <uiIconScale>0.65</uiIconScale>
+    <comps>
+      <li Class="CompProperties_HoldingPlatformTarget">
+        <baseEscapeIntervalMtbDays>60</baseEscapeIntervalMtbDays>
+      </li>
+      <li Class="CompProperties_AttachPoints">
+        <points>
+          <li>
+            <offset>(-.52, 0, .21)</offset>
+            <type>PlatformRestraint0</type>
+          </li>
+          <li>
+            <offset>(.6, 0, .35)</offset>
+            <type>PlatformRestraint1</type>
+          </li>
+          <li>
+            <offset>(.28, 0, -.57)</offset>
+            <type>PlatformRestraint2</type>
+          </li>
+          <li>
+            <offset>(-.22, 0, -.65)</offset>
+            <type>PlatformRestraint3</type>
+          </li>
+        </points>
+      </li>
+      <li Class="CompProperties_ProducesBioferrite">
+        <bioferriteDensity>2.5</bioferriteDensity>
+      </li>
+      <li Class="NAT.CompProperties_RustedSoldier">
+        <bodyType>Hulk</bodyType>
+        <deathEffecter>NAT_RustDeathExplosion_Large</deathEffecter>
+        <interaction>NAT_RustedChat</interaction>
+        <canInteract>false</canInteract>
+        <canRecieveInteraction>false</canRecieveInteraction>
+        <hasHead>true</hasHead>
+        <canWearApparel>false</canWearApparel>
+        <drawData>
+          <dataNorth>
+            <offset>(0, 0, 0.5)</offset>
+          </dataNorth>
+          <dataEast>
+            <offset>(0.65, 0, 0.4)</offset>
+          </dataEast>
+          <dataSouth>
+            <offset>(0, 0, 0.5)</offset>
+          </dataSouth>
+          <dataWest>
+            <offset>(-0.65, 0, 0.4)</offset>
+          </dataWest>
+        </drawData>
+        <headTags>
+          <li>General</li>
+        </headTags>
+      </li>
+      <li Class="NAT.CompProperties_RustedWorker">
+        <skills>
+          <Shooting>20</Shooting>
+          <Melee>20</Melee>
+          <Intellectual>20</Intellectual>
+        </skills>
+        <canWork>false</canWork>
+      </li>
+      <li Class="NAT.CompProperties_Turret">
+        <turretDef>NAT_Gun_RustedAutoTurret</turretDef>
+        <saveKeysPrefix>NAT_Auto</saveKeysPrefix>
+        <angleOffset>-90</angleOffset>
+        <renderNodeProperty>
+          <parentTagDef>Body</parentTagDef>
+          <baseLayer>25</baseLayer>
+          <drawData>
+            <dataNorth>
+              <offset>(0.9, 0, 0.25)</offset>
+            </dataNorth>
+            <dataEast>
+              <offset>(-0.1, 0, 0.25)</offset>
+              <layer>60</layer>
+            </dataEast>
+            <dataSouth>
+              <offset>(-0.9, 0, 0.25)</offset>
+            </dataSouth>
+            <dataWest>
+              <offset>(0.1, 0, 0.25)</offset>
+              <rotationOffset>180</rotationOffset>
+              <layer>-30</layer>
+            </dataWest>
+          </drawData>
+        </renderNodeProperty>
+      </li>
+      <li Class="NAT.CompProperties_Turret">
+        <turretDef>NAT_Gun_RustedFoamTurret</turretDef>
+        <saveKeysPrefix>NAT_Foam</saveKeysPrefix>
+        <angleOffset>-90</angleOffset>
+        <foamTurret>true</foamTurret>
+        <extraCooldownTicks>60</extraCooldownTicks>
+        <renderNodeProperty>
+          <parentTagDef>Body</parentTagDef>
+          <baseLayer>25</baseLayer>
+          <drawData>
+            <dataNorth>
+              <offset>(-0.55, 0, -0.5)</offset>
+            </dataNorth>
+            <dataEast>
+              <offset>(0, 0, -0.5)</offset>
+              <layer>-30</layer>
+            </dataEast>
+            <dataSouth>
+              <offset>(0.55, 0, -0.5)</offset>
+            </dataSouth>
+            <dataWest>
+              <offset>(0, 0, -0.5)</offset>
+              <rotationOffset>180</rotationOffset>
+              <layer>60</layer>
+            </dataWest>
+          </drawData>
+        </renderNodeProperty>
+      </li>
+    </comps>
+    <tools>
+      <li>
+        <label>head</label>
+        <capacities>
+          <li>NAT_RustedDemolish</li>
+        </capacities>
+        <power>20</power>
+        <armorPenetration>1</armorPenetration>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        <chanceFactor>0.2</chanceFactor>
+      </li>
+      <li>
+        <label>left claw</label>
+        <labelNoLocation>claw</labelNoLocation>
+        <capacities>
+          <li>NAT_RustedDemolish</li>
+        </capacities>
+        <power>35</power>
+        <armorPenetration>1.5</armorPenetration>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+        <extraMeleeDamages>
+          <li>
+            <def>Stun</def>
+            <amount>10</amount>
+          </li>
+        </extraMeleeDamages>
+      </li>
+      <li>
+        <label>right claw</label>
+        <labelNoLocation>claw</labelNoLocation>
+        <capacities>
+          <li>NAT_RustedDemolish</li>
+        </capacities>
+        <power>35</power>
+        <armorPenetration>1.5</armorPenetration>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+        <extraMeleeDamages>
+          <li>
+            <def>Stun</def>
+            <amount>10</amount>
+          </li>
+        </extraMeleeDamages>
+      </li>
+    </tools>
+    <killedLeavingsRanges>
+      <Bioferrite>12~21</Bioferrite>
+    </killedLeavingsRanges>
+  </ThingDef>
+
+  <PawnKindDef ParentName="NAT_RustKindBase">
+    <defName>NAT_RustedDemolisher</defName>
+    <label>rusted demolisher</label>
+    <startingHediffs>
+      <li>
+        <def>NAT_RustedRegeneration</def>
+        <severity>0.9</severity>
+      </li>
+    </startingHediffs>
+    <race>NAT_RustedDemolisher</race>
+    <weaponTags>
+    </weaponTags>
+    <skipResistant>true</skipResistant>
+    <aiAvoidCover>true</aiAvoidCover>
+    <isBoss>true</isBoss>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Bodies/NAT_General</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>3</drawSize>
+        </bodyGraphicData>
+        <silhouetteGraphicData>
+          <texPath>Things/Pawn/NAT_RustedGeneral_Icon</texPath>
+          <drawSize>3</drawSize>
+        </silhouetteGraphicData>
+      </li>
+    </lifeStages>
+    <combatPower>900</combatPower>
+    <weaponMoney>0</weaponMoney>
+    <combatEnhancingDrugsCount>0</combatEnhancingDrugsCount>
+  </PawnKindDef>
+
+</Defs>

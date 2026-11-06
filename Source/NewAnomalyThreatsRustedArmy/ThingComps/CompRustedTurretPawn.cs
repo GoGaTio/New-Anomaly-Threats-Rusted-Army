@@ -43,6 +43,7 @@ namespace NAT
 		public override void ResolveReferences(ThingDef parentDef)
 		{
 			base.ResolveReferences(parentDef);
+			overridesHideStats = parentDef.hideStats;
 			if (kindDef != null)
 			{
 				CompProperties_RustedTurretPawn comp = kindDef.race.GetCompProperties<CompProperties_RustedTurretPawn>();
@@ -68,9 +69,14 @@ namespace NAT
 
 		public override IEnumerable<StatDrawEntry> SpecialDisplayStats(StatRequest req)
 		{
+			if(buildingDef == null)
+			{
+                return Enumerable.Empty<StatDrawEntry>();
+            }
 			return base.SpecialDisplayStats(req);
 		}
 	}
+
 	public class CompRustedTurretPawn : ThingComp, IThingHolder
 	{
 		public CompProperties_RustedTurretPawn Props => (CompProperties_RustedTurretPawn)props;
@@ -363,10 +369,10 @@ namespace NAT
 			else if(parent.Spawned)
 			{
 				ageTicks++;
-				if (ageTicks > 300 && parent is Building_RustedTurret turret && !turret.CurrentTarget.IsValid)
+				if (ageTicks > 300 && parent is Building_RustedTurret turret && !turret.CurrentTarget.IsValid && turret.canBeDormant?.Awake != false)
 				{
 					string name = turret.GetLord()?.CurLordToil?.GetType().Name;
-					if (name != null && (name.Contains("ExitMap") || (!name.Contains("Defend") && !name.Contains("Stage"))))
+					if (name != null && (name.Contains("ExitMap") || (!name.Contains("Defend") && !name.Contains("Stage") && !name.Contains("Sleep"))))
 					{
 						SpawnPawn(parent.Position, parent.Map);
 					}

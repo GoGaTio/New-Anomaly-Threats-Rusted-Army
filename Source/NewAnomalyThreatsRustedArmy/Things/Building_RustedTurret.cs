@@ -5,7 +5,7 @@ using Ionic.Zlib;
 using JetBrains.Annotations;
 using KTrie;
 using LudeonTK;
-using NVorbis.NAudioSupport;
+ 
 using RimWorld;
 using RimWorld.BaseGen;
 using RimWorld.IO;
@@ -13,7 +13,7 @@ using RimWorld.Planet;
 using RimWorld.QuestGen;
 using RimWorld.SketchGen;
 using RimWorld.Utility;
-using RuntimeAudioClipLoader;
+ 
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -57,6 +57,9 @@ namespace NAT
 {
 	public class Building_RustedTurret : Building_TurretGun
 	{
+		[Unsaved(false)]
+		public CompCanBeDormant canBeDormant;
+
 		private CompRustedTurretPawn comp;
 
 		public CompRustedTurretPawn Comp
@@ -85,6 +88,12 @@ namespace NAT
 			{
 				currentTargetInt = targ;
 			}
+		}
+
+		public override void PostMake()
+		{
+			base.PostMake();
+			canBeDormant = GetComp<CompCanBeDormant>();
 		}
 
 		public override LocalTargetInfo TryFindNewTarget()
@@ -209,6 +218,15 @@ namespace NAT
 					def.building.turretTopOffset.y -= 0.05f;
 				}
 			};*/
+		}
+
+		public override void ExposeData()
+		{
+			base.ExposeData();
+			if (Scribe.mode == LoadSaveMode.LoadingVars)
+			{
+				canBeDormant = GetComp<CompCanBeDormant>();
+			}
 		}
     }
 
