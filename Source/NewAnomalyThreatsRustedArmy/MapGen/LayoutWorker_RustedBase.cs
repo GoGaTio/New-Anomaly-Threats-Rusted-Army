@@ -26,14 +26,12 @@ using Ionic.Zlib;
 using JetBrains.Annotations;
 using KTrie;
 using LudeonTK;
- 
 using RimWorld;
 using RimWorld.BaseGen;
 using RimWorld.IO;
 using RimWorld.Planet;
 using RimWorld.QuestGen;
 using RimWorld.Utility;
- 
 using Unity.Burst;
 using Unity.Collections;
 using Unity.Jobs;
@@ -53,16 +51,6 @@ using Verse.Steam;
 
 namespace NAT
 {
-	public class PrefabOption
-	{
-		public PrefabDef prefab;
-
-		public float cost;
-
-		public float weight;
-
-		public bool canWipeEdifices = false;
-	}
 	public class RustedLayoutDef : StructureLayoutDef
 	{
 		public IntRange mergeRange = new IntRange(1, 4);

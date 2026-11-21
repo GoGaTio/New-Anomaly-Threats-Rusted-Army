@@ -26,7 +26,6 @@ using Ionic.Zlib;
 using JetBrains.Annotations;
 using KTrie;
 using LudeonTK;
- 
 using RimWorld;
 using RimWorld.BaseGen;
 using RimWorld.IO;
@@ -34,7 +33,6 @@ using RimWorld.Planet;
 using RimWorld.QuestGen;
 using RimWorld.SketchGen;
 using RimWorld.Utility;
- 
 using Unity.Burst;
 using Unity.Collections;
 using Unity.Jobs;
@@ -60,7 +58,9 @@ namespace NAT
 
 		public List<ThingDef> requiredApparel = new List<ThingDef>();
 
-		public bool destroyOnDrop = true;
+        public List<ThingDef> usersWhitelist = null;
+
+        public bool destroyOnDrop = true;
 
 		public bool requireBoss = false;
 
@@ -86,6 +86,10 @@ namespace NAT
 
 		public AcceptanceReport EquipableBy(Pawn pawn)
 		{
+			if(Props.usersWhitelist != null && !Props.usersWhitelist.Contains(pawn.def))
+			{
+                return false;
+            }
 			if (pawn is RustedPawn rust)
 			{
 				if (Props.minBodySize > pawn.BodySize)

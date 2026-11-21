@@ -2,55 +2,6 @@
 <Defs>
 
   <ThingDef ParentName="NAT_BaseRustedWeapon">
-    <defName>NAT_MeleeWeapon_RustedSword</defName>
-    <label>rusted sword</label>
-    <description>A sharp bioferrite piece shaped like a sword.</description>
-    <graphicData>
-      <texPath>Things/Item/Equipment/Weapon/NAT_RustedSword</texPath>
-    </graphicData>
-    <weaponClasses>
-      <li>Melee</li>
-    </weaponClasses>
-    <weaponTags>
-      <li>NAT_RustedMelee</li>
-    </weaponTags>
-    <statBases>
-      <Mass>0.85</Mass>
-      <MarketValue>250</MarketValue>
-    </statBases>
-    <equippedAngleOffset>-65</equippedAngleOffset>
-    <tools>
-      <li>
-        <label>handle</label>
-        <capacities>
-          <li>Blunt</li>
-        </capacities>
-        <power>9</power>
-        <cooldownTime>2</cooldownTime>
-      </li>
-      <li>
-        <label>point</label>
-        <capacities>
-          <li>Stab</li>
-        </capacities>
-        <power>16</power>
-        <cooldownTime>2</cooldownTime>
-      </li>
-      <li>
-        <label>edge</label>
-        <capacities>
-          <li>NAT_RustedScratch</li>
-        </capacities>
-        <power>16</power>
-        <cooldownTime>2</cooldownTime>
-      </li>
-    </tools>
-    <butcherProducts>
-      <Bioferrite>17</Bioferrite>
-    </butcherProducts>
-  </ThingDef>
-
-  <ThingDef ParentName="NAT_BaseRustedWeapon">
     <defName>NAT_MeleeWeapon_RustedAxe</defName>
     <label>rusted axe</label>
     <description>A sharp bioferrite piece shaped like an axe.</description>
@@ -90,7 +41,6 @@
     <butcherProducts>
       <Bioferrite>17</Bioferrite>
     </butcherProducts>
-
   </ThingDef>
 
   <ThingDef ParentName="NAT_BaseRustedWeapon">

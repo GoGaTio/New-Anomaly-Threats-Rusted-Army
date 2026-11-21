@@ -22,6 +22,7 @@
       <thinkTreeConstant>NAT_RustedGeneralConstant</thinkTreeConstant>
       <baseHealthScale>7</baseHealthScale>
       <baseBodySize>5</baseBodySize>
+      <renderTree>NAT_RustedGeneral</renderTree>
       <lifeStageAges>
         <li>
           <def>EntityFullyFormed</def>
@@ -62,7 +63,7 @@
       </li>
       <li Class="NAT.CompProperties_RustedSoldier">
         <bodyType>Hulk</bodyType>
-        <deathEffecter>NAT_RustDeathExplosion_Large</deathEffecter>
+        <deathEffecter>NAT_RustDeathExplosion_Giant</deathEffecter>
         <interaction>NAT_RustedChat</interaction>
         <canInteract>false</canInteract>
         <canRecieveInteraction>false</canRecieveInteraction>
@@ -77,6 +78,7 @@
           </dataEast>
           <dataSouth>
             <offset>(0, 0, 0.5)</offset>
+            <layer>100</layer>
           </dataSouth>
           <dataWest>
             <offset>(-0.65, 0, 0.4)</offset>
@@ -185,10 +187,13 @@
                   <NAT_RustedGunner>4</NAT_RustedGunner>
                   <NAT_RustedGunner_Heavy>1</NAT_RustedGunner_Heavy>
                   <NAT_RustedRifleman>2</NAT_RustedRifleman>
-                  <NAT_RustedHussar>1</NAT_RustedHussar>
+                  <NAT_RustedSapper>1</NAT_RustedSapper>
                   <NAT_RustedGuardsman>1</NAT_RustedGuardsman>
                 </options>
                 <pointsRange>3000~3000</pointsRange>
+              </li>
+              <li Class="NAT.BossStageAction_RenewWeapon">
+                <endAction>false</endAction>
               </li>
             </actions>
             <statOffsets>
@@ -268,6 +273,7 @@
     </startingHediffs>
     <race>NAT_RustedGeneral</race>
     <weaponTags>
+      <li>NAT_GeneralWeapon</li>
     </weaponTags>
     <skipResistant>true</skipResistant>
     <aiAvoidCover>true</aiAvoidCover>
@@ -286,11 +292,10 @@
       </li>
     </lifeStages>
     <combatPower>900</combatPower>
-    <weaponMoney>0</weaponMoney>
+    <weaponMoney>99999</weaponMoney>
     <combatEnhancingDrugsCount>0</combatEnhancingDrugsCount>
     <abilities>
       <li>NAT_ArtOfWar</li>
-      <li>NAT_HateCube</li>
     </abilities>
   </PawnKindDef>
 

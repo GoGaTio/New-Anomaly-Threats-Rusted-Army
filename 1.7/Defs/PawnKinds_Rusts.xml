@@ -112,16 +112,6 @@
     <apparelMoney>9999~9999</apparelMoney>
   </PawnKindDef>
 
-  <PawnKindDef ParentName="NAT_RustedSoldierKindBase">
-    <defName>NAT_RustedHussar</defName>
-    <label>rusted hussar</label>
-    <weaponTags>
-      <li>NAT_RustedMelee</li>
-    </weaponTags>
-    <combatPower>230</combatPower>
-    <combatEnhancingDrugsCount>-7~2</combatEnhancingDrugsCount>
-  </PawnKindDef>
-
   <PawnKindDef MayRequire="Aoba.DeadManSwitch.Core" ParentName="NAT_RustedSoldierKindBase">
     <defName>NAT_RustedRenegade</defName>
     <label>rusted renegade</label>

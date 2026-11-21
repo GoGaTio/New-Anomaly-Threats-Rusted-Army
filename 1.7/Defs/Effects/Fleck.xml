@@ -38,9 +38,9 @@
       <color>(255, 30, 30)</color>
     </graphicData>
     <altitudeLayer>MoteOverhead</altitudeLayer>
-    <fadeInTime>0.14</fadeInTime>
-    <solidTime>0.5</solidTime>
-    <fadeOutTime>2</fadeOutTime>
+    <fadeInTime>0.1</fadeInTime>
+    <solidTime>0.4</solidTime>
+    <fadeOutTime>0.7</fadeOutTime>
     <growthRate>0.5</growthRate>
   </FleckDef>
 

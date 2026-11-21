@@ -8,6 +8,7 @@
     <receivesSignals>true</receivesSignals>
     <size>(1,1)</size>
     <hasTooltip>true</hasTooltip>
+    <hiddenWhileUndiscovered>true</hiddenWhileUndiscovered>
     <passability>PassThroughOnly</passability>
     <tickerType>Normal</tickerType>
     <fillPercent>0.4</fillPercent>

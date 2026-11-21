@@ -8,7 +8,7 @@
     <smeltable>false</smeltable>
 		<tradeability>None</tradeability>
 		<graphicData>
-			<texPath>Things/Apparel/NAT_RustedBanner/NAT_RustedBanner</texPath>
+			<texPath>Things/Item/Equipment/NAT_RustedBanner/NAT_RustedBanner</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<statBases>
@@ -34,7 +34,7 @@
       <abilities>
         <li>NAT_BannerBuff</li>
       </abilities>
-			<wornGraphicPath>Things/Apparel/NAT_RustedBanner/NAT_RustedBanner</wornGraphicPath>
+			<wornGraphicPath>Things/Item/Equipment/NAT_RustedBanner/NAT_RustedBanner</wornGraphicPath>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>
       <scoreOffset>0</scoreOffset>
       <careIfWornByCorpse>false</careIfWornByCorpse>

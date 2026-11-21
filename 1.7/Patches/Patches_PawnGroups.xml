@@ -17,13 +17,12 @@
         </options>
       </li>
       <li>
-        <!-- Raid - Low range x Melee -->
+        <!-- Raid - Low range -->
         <kindDef>NAT_RustedArmy</kindDef>
         <commonality>40</commonality>
         <options>
           <NAT_RustedOfficer>1</NAT_RustedOfficer>
           <NAT_RustedGunner>5</NAT_RustedGunner>
-          <NAT_RustedHussar>10</NAT_RustedHussar>
           <NAT_RustedGrenadier>5</NAT_RustedGrenadier>
           <NAT_RustedTrooper>15</NAT_RustedTrooper>
           <NAT_RustedSapper>5</NAT_RustedSapper>
@@ -88,12 +87,11 @@
           <NAT_RustedOfficer>5</NAT_RustedOfficer>
           <NAT_RustedRifleman>20</NAT_RustedRifleman>
           <NAT_RustedGunner>15</NAT_RustedGunner>
-          <NAT_RustedHussar>30</NAT_RustedHussar>
           <NAT_RustedGrenadier>10</NAT_RustedGrenadier>
-<NAT_RustedSapper>5</NAT_RustedSapper>
+          <NAT_RustedSapper>5</NAT_RustedSapper>
           <NAT_RustedTrooper>15</NAT_RustedTrooper>
-<NAT_RustedTrooper_Heavy>5</NAT_RustedTrooper_Heavy>
-<NAT_RustedGuardsman>5</NAT_RustedGuardsman>
+          <NAT_RustedTrooper_Heavy>5</NAT_RustedTrooper_Heavy>
+          <NAT_RustedGuardsman>5</NAT_RustedGuardsman>
         </options>
       </li>
     </value>

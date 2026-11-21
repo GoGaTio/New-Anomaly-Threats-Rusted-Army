@@ -59,7 +59,7 @@
     <projectile>
       <damageAmountBase>19</damageAmountBase>
       <stoppingPower>1.5</stoppingPower>
-      <armorPenetrationBase>0.44</armorPenetrationBase>
+      <armorPenetrationBase>0.41</armorPenetrationBase>
       <speed>80</speed>
     </projectile>
     <graphicData>
@@ -205,6 +205,20 @@
       <filthCount>1</filthCount>
       <explosionSpawnsSingleFilth>true</explosionSpawnsSingleFilth>
     </projectile>
+    <comps>
+      <li Class="NAT.CompProperties_ConstantFleckEmitter">
+        <fleck>NAT_RustedRocketTrail</fleck>
+        <startEmitFromTick>15</startEmitFromTick>
+        <countEmitPerTick>1</countEmitPerTick>
+        <randomOffsetMaxLength>0.5</randomOffsetMaxLength>
+        <hideBeforeEmitting>true</hideBeforeEmitting>
+        <sizeCurve>
+          <points>
+            <li>(0,2)</li>
+          </points>
+        </sizeCurve>
+      </li>
+    </comps>
   </ThingDef>
 
 </Defs>

@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="NAT_WeaponUsablyByRust">
+    <defName>NAT_Gun_HateWand</defName>
+    <label>hate wand</label>
+    <description>A piece of bioferrite shaped like a revolver.\n\nSomehow can shoot if wielded by rusted creature.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/Weapon/NAT_HateWand</texPath>
+      <drawSize>3</drawSize>
+    </graphicData>
+    <statBases>
+      <Mass>1.4</Mass>
+      <AccuracyTouch>0.90</AccuracyTouch>
+      <AccuracyShort>0.75</AccuracyShort>
+      <AccuracyMedium>0.65</AccuracyMedium>
+      <AccuracyLong>0.70</AccuracyLong>
+      <RangedWeapon_Cooldown>5</RangedWeapon_Cooldown>
+      <MarketValue>71000</MarketValue>
+    </statBases>
+    <weaponTags>
+      <li>NAT_GeneralWeapon</li>
+    </weaponTags>
+    <equippedDistanceOffset>1</equippedDistanceOffset>
+    <tradeability>None</tradeability>
+    <destroyOnDrop>true</destroyOnDrop>
+    <relicChance>0</relicChance>
+    <recoilPower>0</recoilPower>
+    <generateCommonality>0.01</generateCommonality>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>NAT_Proj_HateCube</defaultProjectile>
+        <warmupTime>1.5</warmupTime>
+        <range>29.9</range>
+        <soundCast>Shot_Revolver</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+        <ai_ProjectileLaunchingIgnoresMeleeThreats>true</ai_ProjectileLaunchingIgnoresMeleeThreats>
+        <forcedMissRadius>1.9</forcedMissRadius>
+        <aimingLineMote>Mote_FleshmelterBolt_Aim</aimingLineMote>
+        <aimingLineMoteFixedLength>15.9</aimingLineMoteFixedLength>
+        <aimingTargetMote>Mote_FleshmelterBolt_Target</aimingTargetMote>
+        <soundAiming>FleshmelterBolt_Charging</soundAiming>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+          <canTargetSelf>false</canTargetSelf>
+          <canTargetPawns>true</canTargetPawns>
+          <canTargetBuildings>true</canTargetBuildings>
+          <canTargetPlants>true</canTargetPlants>
+        </targetParams>
+      </li>
+    </verbs>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable"/>
+      <li>
+        <compClass>CompEquippable</compClass>
+      </li>
+      <li Class="NAT.CompProperties_RustedEquipment">
+        <requireBoss>true</requireBoss>
+        <usersWhitelist>
+          <li>NAT_RustedGeneral</li>
+        </usersWhitelist>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!--<ThingDef ParentName="NAT_BaseRustedWeapon">
+    <defName>NAT_Gun_RustedRevolver</defName>
+    <label>rusted revolver</label>
+    <description>A piece of bioferrite shaped like a revolver.\n\nSomehow can shoot if wielded by rusted creature.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/Weapon/NAT_RustedRevolver</texPath>
+    </graphicData>
+    <statBases>
+      <Mass>1.4</Mass>
+      <AccuracyTouch>0.90</AccuracyTouch>
+      <AccuracyShort>0.75</AccuracyShort>
+      <AccuracyMedium>0.65</AccuracyMedium>
+      <AccuracyLong>0.70</AccuracyLong>
+      <RangedWeapon_Cooldown>1.6</RangedWeapon_Cooldown>
+      <MarketValue>700</MarketValue>
+    </statBases>
+    <weaponTags>
+      <li>NAT_RustedRevolver</li>
+    </weaponTags>
+    <generateCommonality>0.2</generateCommonality>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>NAT_Bullet_RustedMedium</defaultProjectile>
+        <warmupTime>0.3</warmupTime>
+        <range>44.9</range>
+        <soundCast>Shot_Revolver</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable"/>
+      <li>
+        <compClass>CompEquippable</compClass>
+      </li>
+      <li Class="NAT.CompProperties_RustedEquipment">
+        <requireBoss>true</requireBoss>
+      </li>
+      <li Class="NAT.CompProperties_ConverterSubject">
+        <useButchery>true</useButchery>
+        <categoryKey>NAT_RustedEquipment</categoryKey>
+        <butcheryRandomOffsetPct>0.2</butcheryRandomOffsetPct>
+      </li>
+    </comps>
+    <tools>
+      <li>
+        <label>grip</label>
+        <capacities>
+          <li>NAT_RustedScratch</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>NAT_RustedScratch</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+    <butcherProducts>
+      <Bioferrite>11</Bioferrite>
+    </butcherProducts>
+  </ThingDef>-->
+
+</Defs>

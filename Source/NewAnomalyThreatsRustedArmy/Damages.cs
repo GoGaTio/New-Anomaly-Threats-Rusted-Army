@@ -26,7 +26,7 @@ namespace NAT
 	{
 		public override DamageResult Apply(DamageInfo dinfo, Thing thing)
 		{
-			if(dinfo.IntendedTarget == thing || dinfo.Instigator?.HostileTo(thing) == true)
+			if(dinfo.IntendedTarget == thing || dinfo.Instigator?.Faction != thing.Faction)
 			{
 				return base.Apply(dinfo, thing);
 			}

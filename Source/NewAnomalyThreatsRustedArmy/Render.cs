@@ -1,4 +1,18 @@
-﻿using System;
+﻿using DelaunatorSharp;
+using Gilzoide.ManagedJobs;
+using Ionic.Crc;
+using Ionic.Zlib;
+using JetBrains.Annotations;
+using KTrie;
+using LudeonTK;
+using RimWorld;
+using RimWorld.BaseGen;
+using RimWorld.IO;
+using RimWorld.Planet;
+using RimWorld.QuestGen;
+using RimWorld.SketchGen;
+using RimWorld.Utility;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -19,22 +33,6 @@ using System.Xml.Linq;
 using System.Xml.Serialization;
 using System.Xml.XPath;
 using System.Xml.Xsl;
-using DelaunatorSharp;
-using Gilzoide.ManagedJobs;
-using Ionic.Crc;
-using Ionic.Zlib;
-using JetBrains.Annotations;
-using KTrie;
-using LudeonTK;
- 
-using RimWorld;
-using RimWorld.BaseGen;
-using RimWorld.IO;
-using RimWorld.Planet;
-using RimWorld.QuestGen;
-using RimWorld.SketchGen;
-using RimWorld.Utility;
- 
 using Unity.Burst;
 using Unity.Collections;
 using Unity.Jobs;
@@ -289,14 +287,13 @@ namespace NAT
 		public override Vector3 OffsetFor(PawnRenderNode node, PawnDrawParms parms, out Vector3 pivot)
 		{
 			Vector3 vector = base.OffsetFor(node, parms, out pivot);
-
-			if (!parms.pawn.TryGetComp<CompRustedSoldier>(out var comp))
+			if (parms.pawn is RustedPawn rust)
 			{
-				return vector;
-			}
-			vector += comp.Props.drawData.OffsetForRot(parms.facing);
-			return new Vector3(vector.x, 0f, vector.z);
-		}
+                vector += rust.Comp?.Props.drawData.OffsetForRot(parms.facing) ?? Vector3.zero;
+                return new Vector3(vector.x, 0f, vector.z);
+            }
+            return vector;
+        }
 
 		public override float LayerFor(PawnRenderNode node, PawnDrawParms parms)
 		{
@@ -308,11 +305,16 @@ namespace NAT
 			{
 				parms.facing = parms.facing.Opposite;
 			}
+			float offset = 0;
+			if(parms.pawn is RustedPawn rust && rust.Comp != null)
+			{
+                offset += rust.Comp.Props.drawData.LayerForRot(parms.facing, 0);
+            }
 			if (parms.facing == Rot4.North)
 			{
-				return -base.LayerFor(node, parms);
+				return -(base.LayerFor(node, parms) + offset);
 			}
-			return base.LayerFor(node, parms);
+			return base.LayerFor(node, parms) + offset;
 		}
 
 		public override bool CanDrawNow(PawnRenderNode node, PawnDrawParms parms)
