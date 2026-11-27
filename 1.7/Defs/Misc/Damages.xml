@@ -14,6 +14,7 @@
     <workerClass>NAT.DamageWorker_RustedBomb</workerClass>
     <explosionCellEffecterChance>0.5</explosionCellEffecterChance>
     <explosionCellEffecterMaxRadius>20</explosionCellEffecterMaxRadius>
+    <overkillPctToDestroyPart>1</overkillPctToDestroyPart>
   </DamageDef>
 
   <DamageDef Name="NAT_RustedBullet" ParentName="Bullet">
@@ -23,6 +24,7 @@
 
   <DamageDef ParentName="NAT_RustedBullet">
     <defName>NAT_RustedAntiTankBullet</defName>
+    <overkillPctToDestroyPart>1</overkillPctToDestroyPart>
   </DamageDef>
 
   <DamageDef Name="NAT_RustedScratch">
