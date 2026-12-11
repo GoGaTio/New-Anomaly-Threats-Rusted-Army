@@ -21,7 +21,7 @@ namespace NAT
 
         private const float WanderRadius = 10f;
 
-        public LordToil_WaitRustRecruit(Pawn target, ThingDef thingDef, int amount, IntVec3 waitSpot)
+        public LordToil_WaitRustRecruit(Pawn target, IntVec3 waitSpot)
         {
             this.waitSpot = waitSpot;
             this.target = target;
@@ -33,6 +33,7 @@ namespace NAT
             {
                 lord.ownedPawns[i].mindState.duty = new PawnDuty(DutyDefOf.WanderClose_NoNeeds, waitSpot, WanderRadius);
             }
+            ((RustedPawn)target).Comp.hasQuestionMark = true;
         }
 
         public override void DrawPawnGUIOverlay(Pawn pawn)
@@ -52,11 +53,17 @@ namespace NAT
             }
             TaggedString label = lord.ownedPawns.Count > 1 ? "NAT_LetterRustsGroupJoins".Translate(target.Named("RUST")) : "NAT_LetterSingleRustJoins".Translate(target.Named("RUST"));
             TaggedString text = (lord.ownedPawns.Count > 1 ? "NAT_LetterRustsGroupJoins_Desc".Translate(target.Named("RUST"), lord.ownedPawns.Count.Named("COUNT")) : "NAT_LetterSingleRustJoins_Desc".Translate(target.Named("RUST"))).CapitalizeFirst();
-            letter = (ChoiceLetter_AcceptRust)LetterMaker.MakeLetter(label, text, LetterDefOf.AcceptCreepJoiner);
+            letter = (ChoiceLetter_AcceptRust)LetterMaker.MakeLetter(label, text, NATRADefOf.NAT_AcceptRust);
             letter.rustLord = lord;
             letter.speaker = pawn;
             Find.LetterStack.ReceiveLetter(letter);
             letter.OpenLetter();
+        }
+
+        public override void Cleanup()
+        {
+            base.Cleanup();
+            ((RustedPawn)target).Comp.hasQuestionMark = false;
         }
 
         public override IEnumerable<FloatMenuOption> ExtraFloatMenuOptions(Pawn requester, Pawn current)
@@ -67,7 +74,7 @@ namespace NAT
             }
             yield return (!current.CanReach(requester, PathEndMode.OnCell, Danger.Deadly)) ? new FloatMenuOption("CannotTalkTo".Translate(requester) + ": " + "NoPath".Translate().CapitalizeFirst(), null) : (current.health.capacities.CapableOf(PawnCapacityDefOf.Talking) ? FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption("TalkTo".Translate(requester), delegate
             {
-                Job job = JobMaker.MakeJob(NATDefOf.NAT_TalkTo, current);
+                Job job = JobMaker.MakeJob(NATDefOf.NAT_TalkTo, requester);
                 job.playerForced = true;
                 current.jobs.TryTakeOrderedJob(job, JobTag.Misc);
             }), current, requester) : new FloatMenuOption("CannotTalkTo".Translate(requester) + ": " + "Incapable".Translate().CapitalizeFirst(), null));
@@ -82,7 +89,7 @@ namespace NAT
 
         public override bool CanDismissWithRightClick => false;
 
-        public override bool CanShowInLetterStack => false;
+        public override bool CanShowInLetterStack => true;
 
         public override IEnumerable<DiaOption> Choices
         {

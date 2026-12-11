@@ -5,14 +5,14 @@
     <defName>NAT_RustedAmmo</defName>
     <label>rusted</label>
     <parent>Ammo</parent>
-    <iconPath>UI/Icons/ThingCategories/CaliberRifle</iconPath>
+    <iconPath>Things/Ammo/NAT_RustedAmmo_Light</iconPath>
   </ThingCategoryDef>
 
   <CombatExtended.AmmoCategoryDef>
     <defName>NAT_RustedAmmo</defName>
     <label>rusted</label>
     <labelShort>rusted</labelShort>
-    <description>.</description>
+    <description>Pieces of rusted bioferrite shaped somewhat similar to bullets.</description>
   </CombatExtended.AmmoCategoryDef>
 
   <ThingDef Class="CombatExtended.AmmoDef" Name="NAT_RustedAmmoBase" ParentName="AmmoBase" Abstract="True">
@@ -44,7 +44,7 @@
   <ThingDef Class="CombatExtended.AmmoDef" ParentName="NAT_RustedAmmoBase">
     <defName>NAT_Ammo_RustedSmall</defName>
     <label>rusted light ammo</label>
-    <description>Large, rimmed rifle bullet used by various outdated firearms.</description>
+    <description>Small piece of rusted bioferrite shaped somewhat similar to a bullet.</description>
     <graphicData>
       <texPath>Things/Ammo/NAT_RustedAmmo_Light</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
@@ -78,7 +78,7 @@
   <ThingDef Class="CombatExtended.AmmoDef" ParentName="NAT_RustedAmmoBase">
     <defName>NAT_Ammo_RustedRifle</defName>
     <label>rusted rifle ammo</label>
-    <description>Large, rimmed rifle bullet used by various outdated firearms.</description>
+    <description>Piece of rusted bioferrite shaped somewhat similar to a bullet.</description>
     <graphicData>
       <texPath>Things/Ammo/NAT_RustedAmmo_Light</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
@@ -104,7 +104,6 @@
   <CombatExtended.AmmoSetDef>
     <defName>NAT_AmmoSet_RustedLarge</defName>
     <label>rusted large ammo</label>
-    <description>Large, rimmed rifle bullet used by various outdated firearms.</description>
     <ammoTypes>
       <NAT_Ammo_RustedLarge>NAT_Bullet_RustedLarge</NAT_Ammo_RustedLarge>
     </ammoTypes>
@@ -113,6 +112,7 @@
   <ThingDef Class="CombatExtended.AmmoDef" ParentName="NAT_RustedAmmoBase">
     <defName>NAT_Ammo_RustedLarge</defName>
     <label>rusted large ammo</label>
+    <description>Large piece of rusted bioferrite shaped somewhat similar to a bullet.</description>
     <graphicData>
       <texPath>Things/Ammo/NAT_RustedAmmo_Medium</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
@@ -146,7 +146,7 @@
   <ThingDef Class="CombatExtended.AmmoDef" ParentName="NAT_RustedAmmoBase">
     <defName>NAT_Ammo_RustedHighVelocity</defName>
     <label>rusted shell</label>
-    <description>Large, rimmed rifle bullet used by various outdated firearms.</description>
+    <description>Large piece of rusted bioferrite shaped somewhat similar to a shell.</description>
     <graphicData>
       <texPath>Things/Ammo/NAT_RustedAmmo_Medium</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
@@ -172,7 +172,7 @@
   <CombatExtended.AmmoSetDef>
     <defName>NAT_AmmoSet_RustedTremola</defName>
     <label>rusted bombshell</label>
-    <description>Large, rimmed rifle bullet used by various outdated firearms.</description>
+    <description>Large piece of rusted bioferrite shaped somewhat similar to a bombshell.</description>
     <ammoTypes>
       <NAT_Ammo_RustedTremola>NAT_Proj_RustedTremola</NAT_Ammo_RustedTremola>
     </ammoTypes>

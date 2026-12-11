@@ -5,7 +5,6 @@ using Ionic.Zlib;
 using JetBrains.Annotations;
 using KTrie;
 using LudeonTK;
- 
 using RimWorld;
 using RimWorld.BaseGen;
 using RimWorld.IO;
@@ -13,7 +12,6 @@ using RimWorld.Planet;
 using RimWorld.QuestGen;
 using RimWorld.SketchGen;
 using RimWorld.Utility;
- 
 using System;
 using System.Collections;
 using System.Collections.Generic;

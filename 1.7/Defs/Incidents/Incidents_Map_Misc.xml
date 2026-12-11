@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  
+  <IncidentDef ParentName="AnomalyIncidentBase">
+    <defName>NAT_LostRusts</defName>
+    <label>lost rusts</label>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>NAT.IncidentWorker_LostRusts</workerClass>
+    <baseChance>0.1</baseChance>
+    <minAnomalyThreatLevel>2</minAnomalyThreatLevel>
+    <earliestDay>30</earliestDay>
+    <category>Misc</category>
+    <minRefireDays>30</minRefireDays>
+    <pointsScaleable>false</pointsScaleable>
+    <minRefireDays>300</minRefireDays>
+    <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
+  </IncidentDef>
+
+</Defs>

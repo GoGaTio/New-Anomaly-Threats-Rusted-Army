@@ -103,7 +103,9 @@ namespace NAT
 
 		public static LayoutRoomDef NAT_CitadelCorridor;
 
-		[MayRequireOdyssey]
+		public static LetterDef NAT_AcceptRust;
+
+        [MayRequireOdyssey]
 		public static OrbitalDebrisDef NAT_RustedDebris;
 
 		public static PrefabDef NAT_RustedDish;

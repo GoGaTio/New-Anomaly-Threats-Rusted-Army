@@ -32,7 +32,7 @@
     <defName>NAT_BannerBuff</defName>
     <label>banner boost</label>
     <description>Use the adrenal heart to saturate the bloodstream with stress hormones and liquid energy, permitting the ghoul to move and attack at incredible speeds for a short time.</description>
-    <iconPath>Things/Apparel/NAT_RustedBanner/NAT_RustedBanner</iconPath>
+    <iconPath>Things/Item/Equipment/NAT_RustedBanner/NAT_RustedBanner</iconPath>
     <cooldownTicksRange>60000</cooldownTicksRange>
     <hostile>false</hostile>
     <groupAbility>true</groupAbility>

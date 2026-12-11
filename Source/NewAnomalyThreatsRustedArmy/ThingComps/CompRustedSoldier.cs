@@ -135,6 +135,8 @@ namespace NAT
 
 		private int lastInteractionTime = -9999;
 
+		public bool hasQuestionMark = false;
+
 		public CompProperties_RustedSoldier Props => (CompProperties_RustedSoldier)props;
 
 		public RustedPawn Rust => parent as RustedPawn;
@@ -168,7 +170,17 @@ namespace NAT
 			base.PostExposeData();
 			Scribe_Values.Look(ref wantsRandomInteract, "wantsRandomInteract", defaultValue: false);
 			Scribe_Values.Look(ref lastInteractionTime, "lastInteractionTime", -9999);
-		}
+            Scribe_Values.Look(ref hasQuestionMark, "hasQuestionMark", defaultValue: false);
+        }
+
+        public override void DrawGUIOverlay()
+        {
+            base.DrawGUIOverlay();
+			if (hasQuestionMark)
+			{
+                parent.Map.overlayDrawer.DrawOverlay(parent, OverlayTypes.QuestionMark);
+            }
+        }
 
 		public override void CompTickInterval(int delta)
 		{

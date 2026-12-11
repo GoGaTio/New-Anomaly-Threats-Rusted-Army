@@ -151,42 +151,4 @@
     </scenario>
   </ScenarioDef>
 
-  <FactionDef ParentName="PlayerFactionBase">
-    <defName>NAT_PlayerCult</defName>
-    <label>Outlaw cultists</label>
-    <description>A group of outlaw cultists.</description>
-    <isPlayer>true</isPlayer>
-    <basicMemberKind>NAT_PlayerCultist</basicMemberKind>
-    <pawnSingular>cultist</pawnSingular>
-    <pawnsPlural>cultists</pawnsPlural>
-    <techLevel>Industrial</techLevel>
-    <factionNameMaker>NamerFactionOutlander</factionNameMaker>
-    <settlementNameMaker>NamerSettlementOutlander</settlementNameMaker>
-    <allowedCultures>
-      <li>Astropolitan</li>
-    </allowedCultures>
-    <backstoryFilters>
-      <li>
-        <categories>
-          <li>Cult</li>
-        </categories>
-      </li>
-    </backstoryFilters>
-    <factionIconPath>World/WorldObjects/Expanding/Town</factionIconPath>
-    <startingResearchTags>
-      <li>ClassicStart</li>
-    </startingResearchTags>
-    <startingTechprintsResearchTags>
-      <li>ClassicStart</li>
-      <li>ClassicStartTechprints</li>
-    </startingTechprintsResearchTags>
-    <apparelStuffFilter>
-      <thingDefs>
-        <li>Cloth</li>
-      </thingDefs>
-    </apparelStuffFilter>
-  </FactionDef>
-
-  
-
 </Defs>
