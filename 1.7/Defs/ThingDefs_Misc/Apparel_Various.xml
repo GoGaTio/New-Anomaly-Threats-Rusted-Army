@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef Name="NAT_DarkMetalApparelBase" Abstract="True">
+    <thingClass>Apparel</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <selectable>True</selectable>
+    <pathCost>14</pathCost>
+    <useHitPoints>false</useHitPoints>
+    <techLevel>Archotech</techLevel>
+    <tradeability>None</tradeability>
+    <graphicData>
+      <onGroundRandomRotateAngle>35</onGroundRandomRotateAngle>
+    </graphicData>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <thingCategories>
+      <li>NAT_RustedEquipment</li>
+    </thingCategories>
+    <statBases>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Beauty>-4</Beauty>
+    </statBases>
+    <altitudeLayer>Item</altitudeLayer>
+    <alwaysHaulable>True</alwaysHaulable>
+    <tickerType>Never</tickerType>
+    <burnableByRecipe>false</burnableByRecipe>
+    <smeltable>false</smeltable>
+    <rotatable>false</rotatable>
+    <comps>
+      <li Class="CompProperties_Forbiddable"/>
+      <li Class="NAT.CompProperties_ConverterSubject">
+        <useButchery>true</useButchery>
+        <categoryKey>NAT_RustedEquipment</categoryKey>
+        <butcheryRandomOffsetPct>0.2</butcheryRandomOffsetPct>
+      </li>
+    </comps>
+    <apparel>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+      <scoreOffset>0</scoreOffset>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="NAT_DarkMetalApparelBase">
+    <defName>NAT_Apparel_DarkMetalPlatemail</defName>
+    <label>dark metal platemail</label>
+    <description>A dark metal chainmail with attached plates. It is not suitable for human wear due to its crude craftsmanship and lack of padding.</description>
+    <graphicData>
+      <texPath>Things/Equipment/NAT_DarkMetalPlatemail/NAT_DarkMetalPlatemail_Male_south</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>2</drawSize>
+    </graphicData>
+    <statBases>
+      <Mass>14</Mass>
+      <EquipDelay>1.5</EquipDelay>
+      <ArmorRating_Sharp>1.15</ArmorRating_Sharp>
+      <ArmorRating_Blunt>1.05</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.75</ArmorRating_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.15</MoveSpeed>
+      <Flammability>-0.75</Flammability>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+        <li>Neck</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Equipment/NAT_DarkMetalPlatemail/NAT_DarkMetalPlatemail</wornGraphicPath>
+      <layers>
+        <li>Shell</li>
+      </layers>
+      <tags>
+        <li>NAT_DarkMetalArmor</li>
+      </tags>
+    </apparel>
+    <comps>
+      <li Class="NAT.CompProperties_RustedEquipment">
+
+      </li>
+    </comps>
+    <butcherProducts>
+      <NAT_DarkMetal>50</NAT_DarkMetal>
+    </butcherProducts>
+  </ThingDef>
+  
+</Defs>

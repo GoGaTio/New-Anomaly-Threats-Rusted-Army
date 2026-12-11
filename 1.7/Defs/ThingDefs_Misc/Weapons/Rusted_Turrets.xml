@@ -6,7 +6,7 @@
     <label>rusted mini-turret gun</label>
     <description>A pieces of bioferrite shaped like simple automatic gun.</description>
     <graphicData>
-      <texPath>Things/Item/Equipment/Weapon/NAT_RustedMiniTurret</texPath>
+      <texPath>Things/Equipment/Weapon/NAT_RustedMiniTurret</texPath>
       <drawSize>2</drawSize>
     </graphicData>
     <statBases>
@@ -43,7 +43,7 @@
     <label>rusted autocannon</label>
     <description>A pieces of bioferrite shaped like self-loading large-bore cannon.</description>
     <graphicData>
-      <texPath>Things/Item/Equipment/Weapon/NAT_RustedAutoTurret</texPath>
+      <texPath>Things/Equipment/Weapon/NAT_RustedAutoTurret</texPath>
       <drawSize>3</drawSize>
     </graphicData>
     <statBases>
@@ -81,7 +81,7 @@
     <label>rusted sniper cannon</label>
     <description>A pieces of bioferrite shaped like self-loading uranium slug cannon.</description>
     <graphicData>
-      <texPath>Things/Item/Equipment/Weapon/NAT_RustedSniperTurret</texPath>
+      <texPath>Things/Equipment/Weapon/NAT_RustedSniperTurret</texPath>
       <drawSize>3</drawSize>
     </graphicData>
     <statBases>
@@ -118,7 +118,7 @@
     <label>rusted foam sprayer</label>
     <description>A pieces of bioferrite shaped like firefoam sprayer.</description>
     <graphicData>
-      <texPath>Things/Item/Equipment/Weapon/NAT_RustedFoamTurret</texPath>
+      <texPath>Things/Equipment/Weapon/NAT_RustedFoamTurret</texPath>
       <drawSize>2</drawSize>
     </graphicData>
     <statBases>

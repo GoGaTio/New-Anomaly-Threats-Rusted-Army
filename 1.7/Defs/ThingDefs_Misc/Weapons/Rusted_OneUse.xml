@@ -59,7 +59,7 @@
     <label>rusted rocket launcher</label>
     <description>A piece of bioferrite shaped like a light machine gun.\n\nSomehow can shoot if wielded by rusted creature.</description>
     <graphicData>
-      <texPath>Things/Item/Equipment/Weapon/NAT_RustedLMG</texPath>
+      <texPath>Things/Equipment/Weapon/NAT_RustedLMG</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>
@@ -99,7 +99,7 @@
     <label>rusted rocket launcher</label>
     <description>A piece of bioferrite shaped like a light machine gun.\n\nSomehow can shoot if wielded by rusted creature.</description>
     <graphicData>
-      <texPath>Things/Item/Equipment/Weapon/NAT_RustedLMG</texPath>
+      <texPath>Things/Equipment/Weapon/NAT_RustedLMG</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>

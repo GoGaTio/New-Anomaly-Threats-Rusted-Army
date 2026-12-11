@@ -6,7 +6,7 @@
     <label>rusted machine pistol</label>
     <description>A micro-submachine gun. It is short-ranged, but very light in the hands. Its rate of fire tends to make up for its weakness.</description>
     <graphicData>
-      <texPath>Things/Item/Equipment/Weapon/NAT_RustedMachinePistol</texPath>
+      <texPath>Things/Equipment/Weapon/NAT_RustedMachinePistol</texPath>
     </graphicData>
     <generateCommonality>0.2</generateCommonality>
     <weaponTags>
@@ -63,7 +63,7 @@
     <label>rusted revolver</label>
     <description>A piece of bioferrite shaped like a revolver.\n\nSomehow can shoot if wielded by rusted creature.</description>
     <graphicData>
-      <texPath>Things/Item/Equipment/Weapon/NAT_RustedRevolver</texPath>
+      <texPath>Things/Equipment/Weapon/NAT_RustedRevolver</texPath>
     </graphicData>
     <statBases>
       <Mass>1.4</Mass>
@@ -132,7 +132,7 @@
     <label>rusted rifle</label>
     <description>A piece of bioferrite shaped like a bolt-action rifle.\n\nSomehow can shoot if wielded by rusted creature.</description>
     <graphicData>
-      <texPath>Things/Item/Equipment/Weapon/NAT_RustedRifle</texPath>
+      <texPath>Things/Equipment/Weapon/NAT_RustedRifle</texPath>
     </graphicData>
     <statBases>
       <Mass>3.5</Mass>
@@ -187,7 +187,7 @@
     <label>rusted carabine</label>
     <description>A piece of bioferrite shaped like a carabine.\n\nSomehow can shoot if wielded by rusted creature.</description>
     <graphicData>
-      <texPath>Things/Item/Equipment/Weapon/NAT_RustedCarabine</texPath>
+      <texPath>Things/Equipment/Weapon/NAT_RustedCarabine</texPath>
     </graphicData>
     <statBases>
       <Mass>3.1</Mass>
@@ -242,7 +242,7 @@
     <label>rusted shotgun</label>
     <description>A piece of bioferrite shaped like a shotgun.\n\nSomehow can shoot if wielded by rusted creature.</description>
     <graphicData>
-      <texPath>Things/Item/Equipment/Weapon/NAT_RustedShotgun</texPath>
+      <texPath>Things/Equipment/Weapon/NAT_RustedShotgun</texPath>
     </graphicData>
     <statBases>
       <Mass>3.4</Mass>
@@ -297,7 +297,7 @@
     <label>rusted SMG</label>
     <description>A piece of bioferrite shaped like a sub-machine gun.\n\nSomehow can shoot if wielded by rusted creature.</description>
     <graphicData>
-      <texPath>Things/Item/Equipment/Weapon/NAT_RustedSMG</texPath>
+      <texPath>Things/Equipment/Weapon/NAT_RustedSMG</texPath>
     </graphicData>
     <statBases>
       <Mass>2.9</Mass>
@@ -354,7 +354,7 @@
     <label>rusted assault SMG</label>
     <description>A piece of bioferrite shaped like an assault sub-machine gun.\n\nSomehow can shoot if wielded by rusted creature.</description>
     <graphicData>
-      <texPath>Things/Item/Equipment/Weapon/NAT_RustedAssaultSMG</texPath>
+      <texPath>Things/Equipment/Weapon/NAT_RustedAssaultSMG</texPath>
     </graphicData>
     <statBases>
       <Mass>3.5</Mass>
@@ -411,7 +411,7 @@
     <label>rusted LMG</label>
     <description>A piece of bioferrite shaped like a light machine gun.\n\nSomehow can shoot if wielded by rusted creature.</description>
     <graphicData>
-      <texPath>Things/Item/Equipment/Weapon/NAT_RustedLMG</texPath>
+      <texPath>Things/Equipment/Weapon/NAT_RustedLMG</texPath>
     </graphicData>
     <statBases>
       <Mass>8.5</Mass>
@@ -468,7 +468,7 @@
     <label>rusted grenade launcher</label>
     <description>A piece of bioferrite shaped like a light machine gun.\n\nSomehow can shoot if wielded by rusted creature.</description>
     <graphicData>
-      <texPath>Things/Item/Equipment/Weapon/NAT_RustedGrenadeLauncher</texPath>
+      <texPath>Things/Equipment/Weapon/NAT_RustedGrenadeLauncher</texPath>
     </graphicData>
     <statBases>
       <Mass>8.5</Mass>

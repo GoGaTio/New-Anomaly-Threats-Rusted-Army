@@ -6,7 +6,7 @@
     <label>rusted axe</label>
     <description>A sharp bioferrite piece shaped like an axe.</description>
     <graphicData>
-      <texPath>Things/Item/Equipment/Weapon/NAT_RustedAxe</texPath>
+      <texPath>Things/Equipment/Weapon/NAT_RustedAxe</texPath>
     </graphicData>
     <weaponClasses>
       <li>Melee</li>
@@ -49,10 +49,10 @@
     <description>A piece of ancient fabric on a rusted bioferrite rod.</description>
     <tickerType>Normal</tickerType>
     <graphicData>
-      <texPath>Things/Item/Equipment/Weapon/NAT_RustedArmyBanner</texPath>
+      <texPath>Things/Equipment/Weapon/NAT_RustedArmyBanner</texPath>
       <drawSize>(3, 3)</drawSize>
     </graphicData>
-    <uiIconPath>Things/Item/Equipment/Weapon/NAT_RustedArmyBanner_Icon</uiIconPath>
+    <uiIconPath>Things/Equipment/Weapon/NAT_RustedArmyBanner_Icon</uiIconPath>
     <uiIconScale>1</uiIconScale>
     <weaponClasses>
       <li>Melee</li>

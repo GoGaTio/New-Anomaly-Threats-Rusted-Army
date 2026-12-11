@@ -42,6 +42,7 @@ using UnityEngine.Jobs;
 using UnityEngine.Profiling;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
+using static UnityEngine.Texture2D;
 using Verse;
 using Verse.AI;
 using Verse.AI.Group;
@@ -50,7 +51,7 @@ using Verse.Noise;
 using Verse.Profile;
 using Verse.Sound;
 using Verse.Steam;
-using static UnityEngine.GraphicsBuffer;
+using Waylith;
 
 namespace NAT.CE.Rusts
 {
@@ -142,7 +143,7 @@ namespace NAT.CE.Rusts
 				action = action,
 				defaultLabel = comp.HasMagazine ? (string)"CE_ReloadLabel".Translate() : "",
 				defaultDesc = "CE_ReloadDesc".Translate(),
-				icon = comp.CurrentAmmo == null ? ContentFinder<Texture2D>.Get("UI/Buttons/Reload", true) : comp.SelectedAmmo.IconTexture(),
+				icon = comp.CurrentAmmo == null ? ContentFinder<Texture2D>.Get("UI/Buttons/Reload", true) : comp.SelectedAmmo.uiIcon,
 				tutorTag = tag
 			};
 			yield return reloadCommandGizmo;

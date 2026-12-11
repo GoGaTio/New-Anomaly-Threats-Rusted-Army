@@ -6,7 +6,7 @@
     <label>rusted machine gun</label>
     <description>A piece of bioferrite shaped like a machine gun.\n\nSomehow can shoot if wielded by rusted creature.</description>
     <graphicData>
-      <texPath>Things/Item/Equipment/Weapon/NAT_RustedMachineGun</texPath>
+      <texPath>Things/Equipment/Weapon/NAT_RustedMachineGun</texPath>
       <drawSize>2</drawSize>
     </graphicData>
     <statBases>
@@ -64,7 +64,7 @@
     <label>rusted assault shotgun</label>
     <description>A piece of bioferrite shaped like a large chain shotgun.\n\nSomehow can shoot if wielded by rusted creature.</description>
     <graphicData>
-      <texPath>Things/Item/Equipment/Weapon/NAT_RustedAssaultShotgun</texPath>
+      <texPath>Things/Equipment/Weapon/NAT_RustedAssaultShotgun</texPath>
       <drawSize>2</drawSize>
     </graphicData>
     <statBases>
@@ -121,7 +121,7 @@
     <label>rusted sniper cannon</label>
     <description>A piece of bioferrite shaped like a sniper cannon.\n\nSomehow can shoot if wielded by rusted creature.</description>
     <graphicData>
-      <texPath>Things/Item/Equipment/Weapon/NAT_RustedSniperCannon</texPath>
+      <texPath>Things/Equipment/Weapon/NAT_RustedSniperCannon</texPath>
       <drawSize>3</drawSize>
     </graphicData>
     <statBases>
@@ -178,7 +178,7 @@
     <label>rusted hex launcher</label>
     <description>A piece of bioferrite shaped like a light machine gun.\n\nSomehow can shoot if wielded by rusted creature.</description>
     <graphicData>
-      <texPath>Things/Item/Equipment/Weapon/NAT_RustedGrenadeLauncher</texPath>
+      <texPath>Things/Equipment/Weapon/NAT_RustedGrenadeLauncher</texPath>
       <drawSize>3</drawSize>
     </graphicData>
     <statBases>

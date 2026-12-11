@@ -114,7 +114,7 @@ namespace NAT
 			{
 				yield break;
 			}
-			foreach (StatDef item in DefDatabase<StatDef>.AllDefs.Where((StatDef st) => st == StatDefOf.WorkSpeedGlobal || st == StatDefOf.Mass || st == StatDefOf.MoveSpeed || (st.category == StatCategoryDefOf.PawnCombat && !st.alwaysHide)))
+			foreach (StatDef item in DefDatabase<StatDef>.AllDefs.Where((StatDef st) => st == StatDefOf.Flammability || st == StatDefOf.WorkSpeedGlobal || st == StatDefOf.Mass || st == StatDefOf.MoveSpeed || (st.category == StatCategoryDefOf.PawnCombat && !st.alwaysHide)).Concat(DefDatabase<DamageArmorCategoryDef>.AllDefs.Where(x => x.armorRatingStat != null).Select(x => x.armorRatingStat)))
 			{
 				if (!item.Worker.IsDisabledFor(rust))
 				{
@@ -256,6 +256,10 @@ namespace NAT
 		public bool CanWearApparel(Apparel apparel)
         {
 			if (!Props.canWearApparel)
+			{
+				return false;
+			}
+			if (apparel.def.apparel.layers.Contains(ApparelLayerDefOf.OnSkin))
 			{
 				return false;
 			}
