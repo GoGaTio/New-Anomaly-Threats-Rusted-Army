@@ -33,7 +33,7 @@
       <li Class="NAT.CompProperties_ConverterSubject">
         <useButchery>true</useButchery>
         <categoryKey>NAT_RustedEquipment</categoryKey>
-        <butcheryRandomOffsetPct>0.2</butcheryRandomOffsetPct>
+        <butcheryRandomOffsetPct>0.1</butcheryRandomOffsetPct>
       </li>
     </comps>
     <apparel>
@@ -52,13 +52,13 @@
     <label>dark metal platemail</label>
     <description>A dark metal chainmail with attached plates. It is not suitable for human wear due to its crude craftsmanship and lack of padding.</description>
     <graphicData>
-      <texPath>Things/Equipment/NAT_DarkMetalPlatemail/NAT_DarkMetalPlatemail_Male_south</texPath>
+      <texPath>Things/Equipment/NAT_DarkMetalPlatemail/NAT_DarkMetalPlatemail</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>2</drawSize>
+      <drawSize>1.5</drawSize>
     </graphicData>
     <statBases>
       <Mass>14</Mass>
-      <EquipDelay>1.5</EquipDelay>
+      <EquipDelay>7</EquipDelay>
       <ArmorRating_Sharp>1.15</ArmorRating_Sharp>
       <ArmorRating_Blunt>1.05</ArmorRating_Blunt>
       <ArmorRating_Heat>0.75</ArmorRating_Heat>
@@ -92,5 +92,64 @@
       <NAT_DarkMetal>50</NAT_DarkMetal>
     </butcherProducts>
   </ThingDef>
+
+  <ThingDef ParentName="NAT_DarkMetalApparelBase">
+    <defName>NAT_Apparel_DarkMetalHelmet</defName>
+    <label>dark metal platemail</label>
+    <description>A dark metal chainmail with attached plates. It is not suitable for human wear due to its crude craftsmanship and lack of padding.</description>
+    <graphicData>
+      <texPath>Things/Equipment/NAT_DarkMetalHelmet/NAT_DarkMetalHelmet_A</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.5</drawSize>
+    </graphicData>
+    <statBases>
+      <Mass>7</Mass>
+      <EquipDelay>1.5</EquipDelay>
+      <ArmorRating_Sharp>1.75</ArmorRating_Sharp>
+      <ArmorRating_Blunt>1.25</ArmorRating_Blunt>
+      <ArmorRating_Heat>1</ArmorRating_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <Flammability>-0.5</Flammability>
+    </equippedStatOffsets>
+    <apparel>
+      <parentTagDef>ApparelHead</parentTagDef>
+      <bodyPartGroups>
+        <li>UpperHead</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Equipment/NAT_DarkMetalHelmet/NAT_DarkMetalHelmet_A</wornGraphicPath>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <tags>
+        <li>NAT_DarkMetalArmor</li>
+      </tags>
+    </apparel>
+    <randomStyleChance>0.35</randomStyleChance>
+    <randomStyle>
+      <li>
+        <styleDef>NAT_Apparel_DarkMetalHelmet_B</styleDef>
+      </li>
+    </randomStyle>
+    <comps>
+      <li Class="NAT.CompProperties_RustedEquipment">
+
+      </li>
+      <li Class="CompProperties_Styleable" />
+    </comps>
+    <butcherProducts>
+      <NAT_DarkMetal>30</NAT_DarkMetal>
+    </butcherProducts>
+  </ThingDef>
+
+  <ThingStyleDef>
+    <defName>NAT_Apparel_DarkMetalHelmet_B</defName>
+    <wornGraphicPath>Things/Equipment/NAT_DarkMetalHelmet/NAT_DarkMetalHelmet_B</wornGraphicPath>
+    <graphicData>
+      <texPath>Things/Equipment/NAT_DarkMetalHelmet/NAT_DarkMetalHelmet_B</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.5</drawSize>
+    </graphicData>
+  </ThingStyleDef>
   
 </Defs>

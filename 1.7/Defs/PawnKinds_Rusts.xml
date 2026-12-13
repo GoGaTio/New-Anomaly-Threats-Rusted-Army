@@ -112,6 +112,69 @@
     <apparelMoney>9999~9999</apparelMoney>
   </PawnKindDef>
 
+  <PawnKindDef ParentName="NAT_RustedSoldierKindBase">
+    <defName>NAT_RustedGunner_Elite</defName>
+    <label>elite rusted gunner</label>
+    <weaponTags>
+      <li>NAT_HandheldSplitter</li>
+    </weaponTags>
+    <isBoss>true</isBoss>
+    <combatPower>270</combatPower>
+    <combatEnhancingDrugsCount>-7~2</combatEnhancingDrugsCount>
+    <aiAvoidCover>true</aiAvoidCover>
+    <startingHediffs>
+      <li>
+        <def>NAT_ActivatedDurability</def>
+        <durationTicksRange>60000~300000</durationTicksRange>
+        <chance>1</chance>
+      </li>
+      <li>
+        <def>NAT_CoreUpgrade_Amplifier</def>
+        <chance>0.5</chance>
+      </li>
+      <li>
+        <def>NAT_CoreUpgrade_Stabilizator</def>
+        <chance>0.5</chance>
+      </li>
+      <li>
+        <def>NAT_CoreUpgrade_Stimulator</def>
+        <chance>0.5</chance>
+      </li>
+      <li>
+        <def>NAT_CoreUpgrade_Reinforcer</def>
+        <chance>0.5</chance>
+      </li>
+      <li>
+        <def>NAT_CoreUpgrade_Regenerator</def>
+        <chance>0.5</chance>
+      </li>
+    </startingHediffs>
+    <!--<inventoryOptions>
+      <subOptionsTakeAll>
+        <li>
+          <skipChance>0</skipChance>
+          <countRange>2~4</countRange>
+          <thingDef>NAT_RustedImpactGrenade</thingDef>
+        </li>
+      </subOptionsTakeAll>
+    </inventoryOptions>-->
+    <specificApparelRequirements>
+      <li>
+        <bodyPartGroup>Torso</bodyPartGroup>
+        <apparelDef>NAT_Apparel_DarkMetalPlatemail</apparelDef>
+        <ignoreNaked>true</ignoreNaked>
+        <requiredTag>NAT_DarkMetalArmor</requiredTag>
+      </li>
+      <li>
+        <bodyPartGroup>UpperHead</bodyPartGroup>
+        <apparelDef>NAT_Apparel_DarkMetalHelmet</apparelDef>
+        <ignoreNaked>true</ignoreNaked>
+        <requiredTag>NAT_DarkMetalArmor</requiredTag>
+      </li>
+    </specificApparelRequirements>
+    <apparelMoney>9999~9999</apparelMoney>
+  </PawnKindDef>
+
   <PawnKindDef MayRequire="Aoba.DeadManSwitch.Core" ParentName="NAT_RustedSoldierKindBase">
     <defName>NAT_RustedRenegade</defName>
     <label>rusted renegade</label>

@@ -10,7 +10,7 @@
       <drawSize>3</drawSize>
     </graphicData>
     <statBases>
-      <Mass>1.4</Mass>
+      <Mass>26</Mass>
       <AccuracyTouch>0.90</AccuracyTouch>
       <AccuracyShort>0.75</AccuracyShort>
       <AccuracyMedium>0.65</AccuracyMedium>
@@ -75,26 +75,25 @@
       <drawSize>2</drawSize>
     </graphicData>
     <statBases>
-      <Mass>1.4</Mass>
+      <Mass>7</Mass>
       <AccuracyTouch>1</AccuracyTouch>
       <AccuracyShort>0.7</AccuracyShort>
       <AccuracyMedium>0.65</AccuracyMedium>
       <AccuracyLong>0.5</AccuracyLong>
-      <RangedWeapon_Cooldown>1</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>2</RangedWeapon_Cooldown>
       <MarketValue>2700</MarketValue>
     </statBases>
     <weaponTags>
       <li>NAT_HandheldSplitter</li>
     </weaponTags>
     <tradeability>None</tradeability>
-    <destroyOnDrop>true</destroyOnDrop>
     <relicChance>0</relicChance>
     <recoilPower>0</recoilPower>
     <generateCommonality>0.01</generateCommonality>
     <verbs>
       <li>
         <verbClass>Verb_Shoot</verbClass>
-		<hasStandardCommand>true</hasStandardCommand>
+        <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Heatspike</defaultProjectile>
         <warmupTime>1</warmupTime>
         <range>34.9</range>

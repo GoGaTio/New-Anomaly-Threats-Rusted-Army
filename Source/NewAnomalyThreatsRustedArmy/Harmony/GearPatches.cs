@@ -218,11 +218,30 @@ namespace NAT.Rusts
             }
         }
 
-		[HarmonyPostfix]
+        private static readonly SimpleCurve LevelsCurve = new SimpleCurve
+        {
+            new CurvePoint(1f, 0.95f),
+            new CurvePoint(0.8f, 0.7f),
+            new CurvePoint(0.5f, 0.5f),
+            new CurvePoint(0.2f, 0.2f),
+            new CurvePoint(0f, 0.1f)
+        };
+
+        [HarmonyPostfix]
 		public static void Postfix(Pawn pawn, PawnGenerationRequest request)
 		{
 			if (pawn is RustedPawn rust)
 			{
+				if (!rust.kindDef.startingHediffs.NullOrEmpty())
+				{
+					foreach(Hediff h in rust.health.hediffSet.hediffs)
+					{
+						if(h is Hediff_Level level)
+						{
+							level.SetLevelTo(Mathf.RoundToInt(Mathf.Clamp(LevelsCurve.Evaluate(Rand.Value) * level.def.maxSeverity, 1, level.def.maxSeverity)));
+						}
+					}
+				}
 				//rust.inventory.DestroyAll();
 				pawn.apparel.DestroyAll();
 				int drugsAmount = pawn.kindDef.combatEnhancingDrugsCount.RandomInRange;
