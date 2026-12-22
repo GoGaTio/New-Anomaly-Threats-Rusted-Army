@@ -60,16 +60,16 @@
         <bodyType>Male</bodyType>
         <drawData>
           <dataNorth>
-            <offset>(0, 0, 0.25)</offset>
+            <offset>(0, 0, 0.3)</offset>
           </dataNorth>
           <dataEast>
-            <offset>(0.15, 0, 0.25)</offset>
+            <offset>(0.15, 0, 0.3)</offset>
           </dataEast>
           <dataSouth>
-            <offset>(0, 0, 0.25)</offset>
+            <offset>(0, 0, 0.3)</offset>
           </dataSouth>
           <dataWest>
-            <offset>(-0.15, 0, 0.25)</offset>
+            <offset>(-0.15, 0, 0.3)</offset>
           </dataWest>
         </drawData>
         <headTags>
@@ -172,7 +172,7 @@
     <startingHediffs>
       <li>
         <def>NAT_RustedRegeneration</def>
-        <severity>0.3</severity>
+        <severity>50</severity>
       </li>
     </startingHediffs>
     <race>NAT_RustedSoldier</race>
@@ -226,11 +226,11 @@
         <bodyGraphicData>
           <texPath>Things/Pawn/Bodies/NAT_Soldier_A</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>2</drawSize>
+          <drawSize>1.8</drawSize>
         </bodyGraphicData>
         <silhouetteGraphicData>
           <texPath>Things/Pawn/NAT_RustedSoldier_Icon</texPath>
-          <drawSize>2</drawSize>
+          <drawSize>1.8</drawSize>
         </silhouetteGraphicData>
       </li>
     </lifeStages>

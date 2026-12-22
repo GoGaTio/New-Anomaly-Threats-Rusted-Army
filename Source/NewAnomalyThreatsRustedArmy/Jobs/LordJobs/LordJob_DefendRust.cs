@@ -69,7 +69,9 @@ namespace NAT
 
 		public bool sleep = true;
 
-		public int ticksTillFallback = 2500;
+        public bool dance = false;
+
+        public int ticksTillFallback = 2500;
 
 		public int ticksTillBackToWork = 5000;
 
@@ -77,7 +79,7 @@ namespace NAT
 		{
 		}
 
-		public LordJob_DefendRust(IntVec3 position, float wanderRadius, bool sleep, bool sendWokenUpMessage = true, bool awakeOnClamor = false, bool forceWakeUp = false, string attackSignal = "", int ticksTillFallback = 2500, int ticksTillBackToWork = 5000)
+		public LordJob_DefendRust(IntVec3 position, float wanderRadius, bool sleep, bool sendWokenUpMessage = true, bool awakeOnClamor = false, bool forceWakeUp = false, string attackSignal = "", int ticksTillFallback = 2500, int ticksTillBackToWork = 5000, bool dance = false)
 		{
 			this.sendWokenUpMessage = sendWokenUpMessage;
 			this.position = position;
@@ -88,9 +90,24 @@ namespace NAT
 			this.sleep = sleep;
 			this.ticksTillFallback = ticksTillFallback;
 			this.ticksTillBackToWork = ticksTillBackToWork;
-		}
+            this.dance = dance;
+        }
 
-		protected virtual LordToil GetIdleToil()
+        public override void ExposeData()
+        {
+            Scribe_Values.Look(ref sendWokenUpMessage, "sendWokenUpMessage", defaultValue: true);
+            Scribe_Values.Look(ref awakeOnClamor, "awakeOnClamor", defaultValue: false);
+            Scribe_Values.Look(ref position, "position");
+            Scribe_Values.Look(ref forceWakeUp, "forceWakeUp");
+            Scribe_Values.Look(ref attackSignal, "attackSignal");
+            Scribe_Values.Look(ref sleep, "sleep");
+            Scribe_Values.Look(ref dance, "dance");
+            Scribe_Values.Look(ref ticksTillFallback, "ticksTillFallback");
+            Scribe_Values.Look(ref ticksTillBackToWork, "ticksTillBackToWork");
+            Scribe_Values.Look(ref wanderRadius, "wanderRadius", 0f);
+        }
+
+        protected virtual LordToil GetIdleToil()
 		{
 			if (sleep)
 			{
@@ -116,7 +133,8 @@ namespace NAT
 			transition.AddPostAction(new TransitionAction_WakeAll());
 			stateGraph.AddTransition(transition);
 			Transition transition2 = new Transition(firstSource, lordToil_AssaultColony);
-			transition2.AddTrigger(new Trigger_PawnHarmed(1f, requireInstigatorWithFaction: false));
+			transition2.AddSource(lordToil_Stage);
+            transition2.AddTrigger(new Trigger_PawnHarmed(1f, requireInstigatorWithFaction: false));
 			transition2.AddTrigger(new Trigger_Custom((TriggerSignal signal) => ((signal.type == TriggerSignalType.BuildingDamaged || signal.type == TriggerSignalType.BuildingLost) && signal.thing is Building b && b.GetLord() == lord) || signal.signal.tag == "NAT_CrateOpened" || (!attackSignal.NullOrEmpty() && signal.signal.tag == attackSignal && (!sleep || signal.signal.args.GetArg<bool>("wakeUp") == true))));
 			transition2.AddPostAction(new TransitionAction_Custom(delegate (Transition t)
 			{
@@ -131,24 +149,25 @@ namespace NAT
 			}
 			transition2.AddPostAction(new TransitionAction_WakeAll());
 			stateGraph.AddTransition(transition2);
-			Transition transition3 = new Transition(lordToil_Stage, lordToil_AssaultColony);
-			transition3.AddTrigger(new Trigger_PawnHarmed(1f, requireInstigatorWithFaction: false));
-			transition3.AddTrigger(new Trigger_Custom((TriggerSignal signal) => signal.type == TriggerSignalType.BuildingDamaged || signal.type == TriggerSignalType.BuildingLost || (!attackSignal.NullOrEmpty() && signal.signal.tag == attackSignal)));
-			transition3.AddPostAction(new TransitionAction_Custom(delegate (Transition t)
-			{
-				foreach (Lord lord in t.Map.lordManager.lords)
-				{
-					lord.Notify_SignalReceived(new Signal(attackSignal, new NamedArgument(forceWakeUp == true, "wakeUp")));
-				}
-			}));
+			Transition transition3 = new Transition(lordToil_AssaultColony, lordToil_Stage);
+			transition3.AddTrigger(new Trigger_TicksPassedWithoutHarm(ticksTillFallback));
 			stateGraph.AddTransition(transition3);
-			Transition transition4 = new Transition(lordToil_AssaultColony, lordToil_Stage);
-			transition4.AddTrigger(new Trigger_TicksPassedWithoutHarm(ticksTillFallback));
+			Transition transition4 = new Transition(lordToil_Stage, firstSource);
+			transition4.AddTrigger(new Trigger_TicksPassedWithoutHarm(ticksTillBackToWork));
 			stateGraph.AddTransition(transition4);
-			Transition transition5 = new Transition(lordToil_Stage, firstSource);
-			transition5.AddTrigger(new Trigger_TicksPassedWithoutHarm(ticksTillBackToWork));
-			stateGraph.AddTransition(transition5);
-			return stateGraph;
+
+			if (dance)
+			{
+                LordToil_DanceRust lordToil_DanceRust = new LordToil_DanceRust();
+                stateGraph.AddToil(lordToil_DanceRust);
+                Transition transition5 = new Transition(firstSource, lordToil_DanceRust);
+                transition5.AddTrigger(new Trigger_ChanceOnTickInterval(600, 0.25f));
+                stateGraph.AddTransition(transition5);
+                Transition transition6 = new Transition(lordToil_DanceRust, firstSource);
+                transition6.AddTrigger(new Trigger_ChanceOnTickInterval(600, 0.5f));
+                stateGraph.AddTransition(transition6);
+            }
+            return stateGraph;
 		}
 
 		private bool AnyAsleep()
@@ -161,16 +180,6 @@ namespace NAT
 				}
 			}
 			return false;
-		}
-
-		public override void ExposeData()
-		{
-			Scribe_Values.Look(ref sendWokenUpMessage, "sendWokenUpMessage", defaultValue: true);
-			Scribe_Values.Look(ref awakeOnClamor, "awakeOnClamor", defaultValue: false);
-			Scribe_Values.Look(ref position, "position");
-			Scribe_Values.Look(ref ticksTillFallback, "ticksTillFallback");
-			Scribe_Values.Look(ref ticksTillBackToWork, "ticksTillBackToWork");
-			Scribe_Values.Look(ref wanderRadius, "wanderRadius", 0f);
 		}
 	}
 }

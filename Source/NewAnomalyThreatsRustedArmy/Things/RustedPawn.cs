@@ -53,33 +53,33 @@ using Verse.Steam;
 
 namespace NAT
 {
-	public class RustedBoss : RustedPawn, ICapacityAffect
+	public class RustedBoss : RustedPawn
 	{
-		public float AffectCapacity(float level, HediffSet diffSet, PawnCapacityDef capacity, ref List<PawnCapacityUtility.CapacityImpactor> impactors)
+		public override float AffectCapacity(float level, HediffSet diffSet, PawnCapacityDef capacity, ref List<PawnCapacityUtility.CapacityImpactor> impactors)
 		{
 			if(level > 0 || capacity != PawnCapacityDefOf.Consciousness)
 			{
 				impactors?.Add(new CapacityImpactorBoss());
 				return Mathf.Max(level, 0.5f);
 			}
-			return level;
-		}
+            return base.AffectCapacity(level, diffSet, capacity, ref impactors);
+        }
 	}
 
-    public class RustedTurret : RustedPawn, ICapacityAffect
+    public class RustedTurret : RustedPawn
     {
-        public float AffectCapacity(float level, HediffSet diffSet, PawnCapacityDef capacity, ref List<PawnCapacityUtility.CapacityImpactor> impactors)
+        public override float AffectCapacity(float level, HediffSet diffSet, PawnCapacityDef capacity, ref List<PawnCapacityUtility.CapacityImpactor> impactors)
         {
-            if (capacity == PawnCapacityDefOf.Moving)
+            if (level < 0.35f && capacity == PawnCapacityDefOf.Moving)
             {
-                return Mathf.Max(level, 0.35f);
+                return 0.35f;
             }
-            return level;
+            return base.AffectCapacity(level, diffSet, capacity, ref impactors);
         }
     }
 
-    public class RustedPawn : Pawn
-	{
+    public class RustedPawn : Pawn, IMentalBreakBlocker, ICapacityAffect
+    {
 		public Need_RustRest restNeed;
 
 		private CompRustedSoldier comp;
@@ -144,19 +144,9 @@ namespace NAT
 
 		public override CellRect? CustomRectForSelector => base.CustomRectForSelector;
 
-		public bool HasHead
-		{
-			get
-			{
-				if(Comp?.Props?.hasHead == true && Head != null)
-                {
-					return health.hediffSet.GetNotMissingParts().Any((BodyPartRecord x) => x.def.defName == "NAT_RustedHead");
-				}
-				return false;
-			}
-		}
+		public bool HasHead => Comp?.Props?.hasHead == true && Head != null;
 
-		private RustHeadDef head;
+        private RustHeadDef head;
 
 		public RustHeadDef Head
 		{
@@ -174,6 +164,7 @@ namespace NAT
 				this.Drawer.renderer.SetAllGraphicsDirty();
 			}
 		}
+
 		public bool Draftable
 		{
 			get
@@ -210,6 +201,11 @@ namespace NAT
 			}
 		}
 
+		public bool BlocksMentalBreak(MentalStateDef def)
+		{
+			return kindDef.isBoss;
+		}
+
         public override void PostPostMake()
         {
             base.PostPostMake();
@@ -219,7 +215,16 @@ namespace NAT
 			}
 		}
 
-		public override void PreApplyDamage(ref DamageInfo dinfo, out bool absorbed)
+        public virtual float AffectCapacity(float level, HediffSet diffSet, PawnCapacityDef capacity, ref List<PawnCapacityUtility.CapacityImpactor> impactors)
+        {
+            if (level < 1f && capacity == PawnCapacityDefOf.Sight)
+            {
+				return 1f;
+            }
+            return level;
+        }
+
+        public override void PreApplyDamage(ref DamageInfo dinfo, out bool absorbed)
 		{
 			if (dinfo.Def.causeStun)
 			{
@@ -439,10 +444,10 @@ namespace NAT
 								sidearms.Add(item as ThingWithComps);
 							}
 						}
-						ThingWithComps primary = this.equipment.Primary;
+						ThingWithComps primary = this.equipment?.Primary;
 						if(primary != null && primary.HasComp<CompRustedSidearm>())
 						{
-							ThingWithComps oldPrimary = inventory.innerContainer.FirstOrDefault(x => x.def.IsWeapon && !x.HasComp<CompRustedSidearm>()) as ThingWithComps;
+							ThingWithComps oldPrimary = inventory.innerContainer?.FirstOrDefault(x => x.def.IsWeapon && !x.HasComp<CompRustedSidearm>()) as ThingWithComps;
 							if (oldPrimary != null)
 							{
 								sidearms.Add(oldPrimary);
@@ -452,7 +457,7 @@ namespace NAT
 						{
 							foreach(ThingWithComps sidearm in sidearms)
 							{
-								if (primary.def == sidearm.def)
+								if (primary?.def == sidearm.def)
 								{
 									continue;
 								}
@@ -569,6 +574,10 @@ namespace NAT
 			Map map = MapHeld;
 			bool isPlayer = EverControllable;
 			float chance = Comp.Props.isHumanlike ? this.GetStatValue(NATRADefOf.NAT_CoreDropChance) : 0f;
+			if(dinfo != null && dinfo.Value.Instigator == this)
+			{
+				chance = 1f;
+            }
 			if (Faction != Faction.OfPlayerSilentFail)
 			{
 				
@@ -577,16 +586,19 @@ namespace NAT
 			{
 				foreach (Apparel ap in apparel.WornApparel.ToList())
 				{
-					if (ap.HitPoints < 35f)
+					if (ap.def.useHitPoints)
 					{
-						apparel.Remove(ap);
-						ap.Destroy();
-					}
-					else
-					{
-						ap.TakeDamage(new DamageInfo(DamageDefOf.Deterioration, 35f));
-						apparel.TryDrop(ap);
-					}
+                        if (ap.HitPoints < 35f)
+                        {
+                            apparel.Remove(ap);
+                            ap.Destroy();
+                        }
+                        else
+                        {
+                            ap.TakeDamage(new DamageInfo(DamageDefOf.Deterioration, 35f));
+                            apparel.TryDrop(ap);
+                        }
+                    }
 				}
 			}
 			Caravan caravan = this.GetCaravan();

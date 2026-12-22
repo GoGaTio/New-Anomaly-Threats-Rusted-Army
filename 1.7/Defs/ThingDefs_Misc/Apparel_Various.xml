@@ -65,7 +65,8 @@
     </statBases>
     <equippedStatOffsets>
       <MoveSpeed>-0.15</MoveSpeed>
-      <Flammability>-0.75</Flammability>
+      <Flammability>-1.25</Flammability>
+      <StaggerDurationFactor>-0.75</StaggerDurationFactor>
     </equippedStatOffsets>
     <apparel>
       <bodyPartGroups>

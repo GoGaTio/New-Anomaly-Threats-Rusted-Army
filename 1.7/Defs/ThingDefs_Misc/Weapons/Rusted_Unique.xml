@@ -94,15 +94,14 @@
       <li>
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
-        <defaultProjectile>Bullet_Heatspike</defaultProjectile>
+        <defaultProjectile>NAT_Bullet_Entropy</defaultProjectile>
         <warmupTime>1</warmupTime>
         <range>34.9</range>
         <ticksBetweenBurstShots>6</ticksBetweenBurstShots>
         <burstShotCount>10</burstShotCount>
-        <soundCast>Heatspikes_Shot</soundCast>
+        <soundCast>NAT_SplitterClank</soundCast>
         <soundCastTail>Heatspikes_Tail</soundCastTail>
         <muzzleFlashScale>12</muzzleFlashScale>
-        <defaultCooldownTime>2</defaultCooldownTime>
         <ai_ProjectileLaunchingIgnoresMeleeThreats>true</ai_ProjectileLaunchingIgnoresMeleeThreats>
       </li>
     </verbs>
@@ -115,6 +114,71 @@
         <requireBoss>true</requireBoss>
       </li>
     </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="NAT_WeaponUsablyByRust">
+    <defName>NAT_Gun_Splitter</defName>
+    <label>splitter</label>
+    <description>A piece of bioferrite shaped like a revolver.\n\nSomehow can shoot if wielded by rusted creature.</description>
+    <graphicData>
+      <texPath>Things/Equipment/Weapon/NAT_Splitter</texPath>
+      <drawSize>1.5</drawSize>
+    </graphicData>
+    <statBases>
+      <Mass>5</Mass>
+      <AccuracyTouch>1</AccuracyTouch>
+      <AccuracyShort>0.7</AccuracyShort>
+      <AccuracyMedium>0.65</AccuracyMedium>
+      <AccuracyLong>0.5</AccuracyLong>
+      <RangedWeapon_Cooldown>1</RangedWeapon_Cooldown>
+      <MarketValue>2700</MarketValue>
+    </statBases>
+    <weaponTags>
+      <li>NAT_HandheldSplitter</li>
+    </weaponTags>
+    <tradeability>None</tradeability>
+    <relicChance>0</relicChance>
+    <recoilPower>0</recoilPower>
+    <generateCommonality>0.01</generateCommonality>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>NAT_Bullet_Entropy</defaultProjectile>
+        <warmupTime>1</warmupTime>
+        <range>34.9</range>
+        <ticksBetweenBurstShots>6</ticksBetweenBurstShots>
+        <burstShotCount>3</burstShotCount>
+        <soundCast>NAT_SplitterClank</soundCast>
+        <soundCastTail>Heatspikes_Tail</soundCastTail>
+        <muzzleFlashScale>12</muzzleFlashScale>
+        <ai_ProjectileLaunchingIgnoresMeleeThreats>true</ai_ProjectileLaunchingIgnoresMeleeThreats>
+      </li>
+    </verbs>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable"/>
+      <li>
+        <compClass>CompEquippable</compClass>
+      </li>
+      <li Class="NAT.CompProperties_RustedEquipment">
+        <requireBoss>true</requireBoss>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>NAT_Bullet_Entropy</defName>
+    <label>entropy bolt</label>
+    <graphicData>
+      <texPath>Things/Projectile/Nociosphere_Heatspike</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+    </graphicData>
+    <projectile>
+      <damageDef>NAT_Entropy</damageDef>
+      <damageAmountBase>18</damageAmountBase>
+      <speed>90</speed>
+    </projectile>
   </ThingDef>
 
   <!--<ThingDef ParentName="NAT_BaseRustedWeapon">

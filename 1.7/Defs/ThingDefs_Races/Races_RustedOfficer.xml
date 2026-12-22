@@ -202,7 +202,7 @@
     <startingHediffs>
       <li>
         <def>NAT_RustedRegeneration</def>
-        <severity>0.8</severity>
+        <severity>150</severity>
       </li>
     </startingHediffs>
     <lifeStages>
@@ -210,7 +210,7 @@
         <bodyGraphicData>
           <texPath>Things/Pawn/Bodies/NAT_Officer_A</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>2</drawSize>
+          <drawSize>1.8</drawSize>
         </bodyGraphicData>
         <silhouetteGraphicData>
           <texPath>Things/Pawn/NAT_RustedOfficer_Icon</texPath>

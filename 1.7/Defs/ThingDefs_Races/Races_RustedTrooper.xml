@@ -197,7 +197,7 @@
     <startingHediffs>
       <li>
         <def>NAT_RustedRegeneration</def>
-        <severity>0.2</severity>
+        <severity>20</severity>
       </li>
     </startingHediffs>
     <race>NAT_RustedTrooper</race>
@@ -234,11 +234,11 @@
         <bodyGraphicData>
           <texPath>Things/Pawn/Bodies/NAT_Trooper_A</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>2</drawSize>
+          <drawSize>1.8</drawSize>
         </bodyGraphicData>
         <silhouetteGraphicData>
           <texPath>Things/Pawn/NAT_RustedTrooper_Icon</texPath>
-          <drawSize>2</drawSize>
+          <drawSize>1.8</drawSize>
         </silhouetteGraphicData>
       </li>
     </lifeStages>

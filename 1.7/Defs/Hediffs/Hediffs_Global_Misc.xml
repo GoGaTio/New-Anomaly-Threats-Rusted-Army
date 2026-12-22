@@ -62,66 +62,9 @@
     <description>Rusted regeneration.</description>
     <isBad>false</isBad>
     <everCurableByItem>false</everCurableByItem>
+    <hediffClass>NAT.Hediff_RustedRegeneration</hediffClass>
     <stages>
-      <li>
-        <regeneration>10</regeneration>
-        <minSeverity>0</minSeverity>
-        <becomeVisible>false</becomeVisible>
-      </li>
-      <li>
-        <regeneration>20</regeneration>
-        <minSeverity>0.1</minSeverity>
-        <becomeVisible>false</becomeVisible>
-      </li>
-      <li>
-        <regeneration>40</regeneration>
-        <minSeverity>0.2</minSeverity>
-        <becomeVisible>false</becomeVisible>
-      </li>
-      <li>
-        <regeneration>60</regeneration>
-        <minSeverity>0.3</minSeverity>
-        <becomeVisible>false</becomeVisible>
-      </li>
-      <li>
-        <regeneration>80</regeneration>
-        <minSeverity>0.4</minSeverity>
-        <becomeVisible>false</becomeVisible>
-      </li>
-      <li>
-        <regeneration>100</regeneration>
-        <minSeverity>0.5</minSeverity>
-        <becomeVisible>false</becomeVisible>
-      </li>
-      <li>
-        <regeneration>130</regeneration>
-        <minSeverity>0.6</minSeverity>
-        <becomeVisible>false</becomeVisible>
-      </li>
-      <li>
-        <regeneration>160</regeneration>
-        <minSeverity>0.7</minSeverity>
-        <becomeVisible>false</becomeVisible>
-        <blocksMentalBreaks>true</blocksMentalBreaks>
-      </li>
-      <li>
-        <regeneration>200</regeneration>
-        <minSeverity>0.8</minSeverity>
-        <becomeVisible>false</becomeVisible>
-        <blocksMentalBreaks>true</blocksMentalBreaks>
-      </li>
-      <li>
-        <regeneration>500</regeneration>
-        <minSeverity>0.9</minSeverity>
-        <becomeVisible>false</becomeVisible>
-        <blocksMentalBreaks>true</blocksMentalBreaks>
-      </li>
-      <li>
-        <regeneration>1000</regeneration>
-        <minSeverity>1</minSeverity>
-        <becomeVisible>false</becomeVisible>
-        <blocksMentalBreaks>true</blocksMentalBreaks>
-      </li>
+
     </stages>
   </HediffDef>
 

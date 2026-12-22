@@ -53,6 +53,7 @@
     <defName>NAT_RustedHead</defName>
     <label>head</label>
     <hitPoints>40</hitPoints>
+    <destroyableByDamage>false</destroyableByDamage>
   </BodyPartDef>
 
   <BodyPartDef ParentName="NAT_RustedBase">

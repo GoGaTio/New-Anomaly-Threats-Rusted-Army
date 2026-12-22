@@ -268,7 +268,7 @@
     <startingHediffs>
       <li>
         <def>NAT_RustedRegeneration</def>
-        <severity>1</severity>
+        <severity>1000</severity>
       </li>
     </startingHediffs>
     <race>NAT_RustedGeneral</race>

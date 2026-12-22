@@ -226,7 +226,9 @@ namespace NAT
 
 		public virtual bool Sleep => false;
 
-		public virtual bool ForceWakeUp => false;
+        public virtual bool Dance => false;
+
+        public virtual bool ForceWakeUp => false;
 
 		public virtual float WanderRadius(LayoutRoom room)
 		{
@@ -245,7 +247,7 @@ namespace NAT
 					p.canBeDormant.ToSleep();
 				}
 			}
-			Lord lord = LordMaker.MakeNewLord(Faction.OfEntities, new LordJob_DefendRust(room.Boundary.CenterCell, WanderRadius(room), Sleep, true, false, ForceWakeUp, "NAT_Rusts"), map, list);
+			Lord lord = LordMaker.MakeNewLord(Faction.OfEntities, new LordJob_DefendRust(room.Boundary.CenterCell, WanderRadius(room), Sleep, true, false, ForceWakeUp, "NAT_Rusts", dance: Dance), map, list);
 			List<IntVec3> cells = new List<IntVec3>();
 			foreach (Pawn p in list)
 			{
@@ -279,7 +281,9 @@ namespace NAT
 
 		public override bool ForceWakeUp => true;
 
-		public override List<Pawn> GeneratePawns()
+		public override bool Dance => true;
+
+        public override List<Pawn> GeneratePawns()
 		{
 			List<Pawn> list = new List<Pawn>();
 			for(int i = 0; i < new IntRange(2, 3).RandomInRange; i++)
