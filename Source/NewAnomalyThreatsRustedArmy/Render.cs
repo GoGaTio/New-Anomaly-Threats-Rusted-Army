@@ -103,7 +103,7 @@ namespace NAT
 			{
 				if (!apparel.HasComp<CompRustedEquipment>())
 				{
-					return MeshPool.GetMeshSetForSize(1.5f, 1.5f);
+					return MeshPool.GetMeshSetForSize(1.8f, 1.8f);
 				}
 				if (base.Props.overrideMeshSize.HasValue)
 				{

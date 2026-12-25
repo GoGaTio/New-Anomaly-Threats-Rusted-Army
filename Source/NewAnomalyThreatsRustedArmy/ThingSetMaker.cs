@@ -52,7 +52,44 @@ using Verse.Steam;
 
 namespace NAT
 {
-	public class ThingSetMaker_FridgePawn : ThingSetMaker
+    public class ThingSetMaker_RustedCore : ThingSetMaker
+    {
+        public List<PawnGenOption> options = new List<PawnGenOption>();
+
+        public bool clearInventory = true;
+
+        public IntRange countRange = IntRange.One;
+
+		public bool singleKindForWholeBatch = true;
+
+        protected override void Generate(ThingSetMakerParams parms, List<Thing> outThings)
+        {
+			PawnKindDef kind = singleKindForWholeBatch ? options.RandomElementByWeight(x => x.selectionWeight).kind : null;
+            int count = countRange.RandomInRange;
+            for (int i = 0; i < count; i++)
+            {
+				if (!singleKindForWholeBatch)
+				{
+                    kind = options.RandomElementByWeight(x => x.selectionWeight).kind;
+                }
+				RustedPawn rust = (RustedPawn)PawnGenerator.GeneratePawn(kind, Faction.OfEntities);
+                if (clearInventory)
+                {
+                    rust.apparel.DestroyAll();
+                    rust.equipment.DestroyAllEquipment();
+                    rust.inventory.DestroyAll();
+                }
+                outThings.Add(rust.MakeCore());
+            }
+        }
+
+        protected override IEnumerable<ThingDef> AllGeneratableThingsDebugSub(ThingSetMakerParams parms)
+        {
+            yield return NATRADefOf.NAT_RustedCore;
+        }
+    }
+
+    public class ThingSetMaker_FridgePawn : ThingSetMaker
 	{
 		public PawnKindDef killerKind;
 
@@ -125,7 +162,7 @@ namespace NAT
 
 		protected override IEnumerable<ThingDef> AllGeneratableThingsDebugSub(ThingSetMakerParams parms)
 		{
-			yield return ThingDefOf.Human;
+			yield return ThingDefOf.Human.race.corpseDef;
 		}
 
 		public override IEnumerable<string> ConfigErrors()

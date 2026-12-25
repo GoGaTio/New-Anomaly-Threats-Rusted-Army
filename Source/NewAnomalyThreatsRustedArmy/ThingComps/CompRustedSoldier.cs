@@ -148,7 +148,10 @@ namespace NAT
 
 		public override void Notify_Killed(Map prevMap, DamageInfo? dinfo = null)
 		{
-			Props.deathEffecter?.SpawnMaintained(parent.PositionHeld, prevMap);
+			if(prevMap != null && parent.PositionHeld.IsValid)
+			{
+                Props.deathEffecter?.SpawnMaintained(parent.PositionHeld, prevMap);
+            }
 			base.Notify_Killed(prevMap, dinfo);
 		}
 

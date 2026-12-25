@@ -170,26 +170,29 @@ namespace NAT
                 if (rust.Faction != null && !rust.Faction.IsPlayer)
                 {
                     Lord lord = rust.GetLord();
-                    if (lord != null && lord.LordJob is LordJob_RustedArmy)
+                    if(lord == null)
                     {
-                        lord?.Notify_PawnUndowned(rust);
-                    }
-                    else if (rust.Faction == Faction.OfEntities && ((lord = MapHeld.lordManager.lords.FirstOrDefault((Lord x) => x.LordJob is LordJob_RustedArmy)) != null))
-                    {
-                        lord.AddPawn(rust);
-                    }
-                    else
-                    {
-                        LordJob lordJob = null;
-                        if (rust.Faction == Faction.OfEntities)
+                        if (rust.Faction == Faction.OfEntities && ((lord = MapHeld.lordManager.lords.FirstOrDefault((Lord x) => x.LordJob is LordJob_RustedArmy)) != null))
                         {
-                            lordJob = new LordJob_RustedArmy(IntVec3.Invalid, -1);
+                            lord.AddPawn(rust);
                         }
                         else
                         {
-                            lordJob = new LordJob_AssaultColony(rust.Faction, false, false, false, false, false, false, false);
+                            LordJob lordJob = null;
+                            if (rust.Faction == Faction.OfEntities)
+                            {
+                                lordJob = new LordJob_RustedArmy(IntVec3.Invalid, -1);
+                            }
+                            else
+                            {
+                                lordJob = new LordJob_AssaultColony(rust.Faction, false, false, false, false, false, false, false);
+                            }
+                            LordMaker.MakeNewLord(lordJob: lordJob, faction: rust.Faction, map: MapHeld, startingPawns: Gen.YieldSingle(rust));
                         }
-                        LordMaker.MakeNewLord(lordJob: lordJob, faction: rust.Faction, map: MapHeld, startingPawns: Gen.YieldSingle(rust));
+                    }
+                    else
+                    {
+                        lord?.Notify_PawnUndowned(rust);
                     }
                 }
             }
@@ -214,10 +217,13 @@ namespace NAT
 				rust.ForceSetStateToUnspawned();
 				rust.DecrementMapIndex();
 			};
-			ResurrectionParams parms = new ResurrectionParams();
-			parms.restoreMissingParts = true;
-			parms.dontSpawn = true;
-			ResurrectionUtility.TryResurrect(rust, parms);
+            if (rust.Dead)
+            {
+                ResurrectionParams parms = new ResurrectionParams();
+                parms.restoreMissingParts = true;
+                parms.dontSpawn = true;
+                ResurrectionUtility.TryResurrect(rust, parms);
+            }
 			rust.RemoveHediffs((x) => x.Part == null || !x.Part.def.tags.Any((y) => y == BodyPartTagDefOf.ConsciousnessSource));
             return rust;
 		}
@@ -331,101 +337,6 @@ namespace NAT
                 rust.Discard();
             }
             base.Discard(silentlyRemoveReferences);
-        }
-    }
-
-    public class CompProperties_DestroyRustedCore : CompProperties_Interactable
-    {
-        public CompProperties_DestroyRustedCore()
-        {
-            compClass = typeof(CompDestroyRustedCore);
-            activeTicks = 1;
-            ticksToActivate = 180;
-            activateTexPath = "UI/Commands/DestroyUnnaturalCorpse";
-            targetingParameters = new TargetingParameters
-            {
-                canTargetBuildings = false,
-                canTargetAnimals = false,
-                canTargetMechs = false,
-                onlyTargetControlledPawns = true
-            };
-        }
-    }
-    public class CompDestroyRustedCore : CompInteractable
-    {
-        public RustedCore Core => (RustedCore)parent;
-
-        public new CompProperties_DestroyRustedCore Props => (CompProperties_DestroyRustedCore)props;
-
-        public override void OrderForceTarget(LocalTargetInfo target)
-        {
-            if (Core.Rust.Faction == Faction.OfPlayer)
-            {
-                Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("NAT_DestroyCoreConfirmation".Translate(Core.Rust.Name.ToStringFull), delegate
-                {
-                    OrderActivation(target.Pawn);
-                }));
-            }
-            else
-            {
-                OrderActivation(target.Pawn);
-            }
-        }
-
-        protected override void OnInteracted(Pawn caster)
-        {
-            Core.Destroy();
-        }
-
-        public override string CompInspectStringExtra()
-        {
-            return null;
-        }
-
-        public override IEnumerable<FloatMenuOption> CompFloatMenuOptions(Pawn selPawn)
-        {
-            AcceptanceReport acceptanceReport = CanInteract(selPawn);
-            FloatMenuOption floatMenuOption = new FloatMenuOption(Props.jobString.CapitalizeFirst(), delegate
-            {
-                if (Core.Rust.Faction == Faction.OfPlayer)
-                {
-                    Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("NAT_DestroyCoreConfirmation".Translate(Core.Rust.Name.ToStringFull, Core.Rust.kindDef.label), delegate
-                    {
-                        OrderActivation(selPawn);
-                    }));
-                }
-                else
-                {
-                    OrderActivation(selPawn);
-                }
-            });
-            if (!acceptanceReport.Accepted)
-            {
-                floatMenuOption.Disabled = true;
-                floatMenuOption.Label = floatMenuOption.Label + " (" + acceptanceReport.Reason + ")";
-            }
-            yield return floatMenuOption;
-        }
-
-        public override IEnumerable<Gizmo> CompGetGizmosExtra()
-        {
-            foreach (Gizmo item in base.CompGetGizmosExtra())
-            {
-                if(item is Command_Action command_Action)
-                {
-                    command_Action.defaultLabel = "NAT_RustedCoreDeactivate".Translate(parent.Label);
-                    command_Action.defaultDesc = "NAT_RustedCoreDeactivateDesc".Translate(parent.Label);
-                }
-                yield return item;
-            }
-        }
-
-        private void OrderActivation(Pawn pawn)
-        {
-            Job job = JobMaker.MakeJob(JobDefOf.InteractThing, parent);
-            job.count = 1;
-            job.playerForced = true;
-            pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
         }
     }
 }

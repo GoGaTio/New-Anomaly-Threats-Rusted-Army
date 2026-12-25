@@ -44,6 +44,7 @@
     </comps>
     <butcherProducts>
       <NAT_DarkMetal>30</NAT_DarkMetal>
+      <NAT_VoidCondenser>3</NAT_VoidCondenser>
     </butcherProducts>
   </ThingDef>
 
@@ -90,6 +91,7 @@
     </comps>
     <butcherProducts>
       <NAT_DarkMetal>50</NAT_DarkMetal>
+      <NAT_VoidCondenser>5</NAT_VoidCondenser>
     </butcherProducts>
   </ThingDef>
 
@@ -135,6 +137,7 @@
     </comps>
     <butcherProducts>
       <NAT_DarkMetal>45</NAT_DarkMetal>
+      <NAT_VoidCondenser>4</NAT_VoidCondenser>
     </butcherProducts>
   </ThingDef>
 

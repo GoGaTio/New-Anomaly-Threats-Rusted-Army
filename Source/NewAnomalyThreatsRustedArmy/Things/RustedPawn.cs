@@ -293,8 +293,6 @@ namespace NAT
                     GenSpawn.Spawn(MakeCore(), base.Position, map);
                     return;
                 }
-                Log.Warning("Tried to spawn Dead RustedPawn " + this.ToStringSafe() + ".");
-                return;
             }
             base.SpawnSetup(map, respawningAfterLoad);
 			if (!respawningAfterLoad)

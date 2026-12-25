@@ -96,7 +96,7 @@
 
   <ThingDef ParentName="NAT_DarkMetalApparelBase">
     <defName>NAT_Apparel_DarkMetalHelmet</defName>
-    <label>dark metal platemail</label>
+    <label>dark metal helmet</label>
     <description>A dark metal chainmail with attached plates. It is not suitable for human wear due to its crude craftsmanship and lack of padding.</description>
     <graphicData>
       <texPath>Things/Equipment/NAT_DarkMetalHelmet/NAT_DarkMetalHelmet_A</texPath>

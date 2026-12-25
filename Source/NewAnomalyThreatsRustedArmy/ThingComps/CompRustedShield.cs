@@ -5,7 +5,6 @@ using Ionic.Zlib;
 using JetBrains.Annotations;
 using KTrie;
 using LudeonTK;
- 
 using RimWorld;
 using RimWorld.BaseGen;
 using RimWorld.IO;
@@ -13,7 +12,6 @@ using RimWorld.Planet;
 using RimWorld.QuestGen;
 using RimWorld.SketchGen;
 using RimWorld.Utility;
- 
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -180,16 +178,32 @@ namespace NAT
 				return;
 			}
 			base.PostPreApplyDamage(ref dinfo, out absorbed);
-			if (dinfo.Def != DamageDefOf.EMP && dinfo.Def.harmsHealth)
-			{
-				absorbed = true;
-				health -= dinfo.Amount;
-				if (health <= 0)
-				{
-					Destroy();
-				}
-			}
-		}
+			Pawn pawn = Owner;
+            if (!absorbed && pawn != null && dinfo.Def.harmsHealth)
+            {
+                float damage = dinfo.Amount * pawn.GetStatValue(StatDefOf.IncomingDamageFactor);
+                dinfo.SetAmount(damage);
+                CompArmor.PlayWoundedVoiceSound(dinfo, pawn);
+                pawn.Drawer.Notify_DamageApplied(dinfo);
+                pawn.records.AddTo(RecordDefOf.DamageTaken, damage);
+                if (dinfo.Instigator is Pawn pawn2)
+                {
+                    pawn2.records.AddTo(RecordDefOf.DamageDealt, damage);
+                }
+                pawn.mindState.Notify_DamageTaken(dinfo);
+                pawn.GetLord()?.Notify_PawnDamaged(pawn, dinfo);
+                if (dinfo.Def.makesBlood && Rand.Chance(0.5f))
+                {
+                    pawn.health.DropBloodFilth();
+                }
+                absorbed = true;
+                health -= dinfo.Amount;
+                if (health <= 0)
+                {
+                    Destroy();
+                }
+            }
+        }
 
 		public void Destroy(bool doEffect = true)
         {

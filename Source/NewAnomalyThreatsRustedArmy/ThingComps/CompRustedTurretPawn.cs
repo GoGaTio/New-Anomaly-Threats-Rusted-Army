@@ -77,11 +77,24 @@ namespace NAT
 		}
 	}
 
-	public class CompRustedTurretPawn : ThingComp, IThingHolder
+	public class CompRustedTurretPawn : CompArmor, IThingHolder
 	{
 		public CompProperties_RustedTurretPawn Props => (CompProperties_RustedTurretPawn)props;
 
-		public RustedPawn Rust
+        public Color CurColor => Color.Lerp(Color.white, DamagedMatPool.DamagedMatStartingColor, (float)(lastDamageTick + 16 - Find.TickManager.TicksGame) / 16f); //tint = flasher.CurColor.ToTransparent(InvisibilityUtility.GetAlpha(pawn)),
+
+        private int lastDamageTick = -9999;
+
+        public override Color? ForceColor()
+        {
+			if(parent is Building)
+			{
+				return CurColor;
+            }
+            return null;
+        }
+
+        public RustedPawn Rust
 		{
 			get
 			{
@@ -388,28 +401,53 @@ namespace NAT
 				return;
 			}
 			Pawn pawn = parent as Pawn;
-			if (pawn == null)
-			{
-				Thing instigator = dinfo.Instigator;
-				if (instigator != null && instigator.Map == parent.Map && parent is Building_RustedTurret turret && !turret.CurrentTarget.IsValid)
-				{
-					SpawnPawn(parent.Position, parent.Map);
-				}
-				return;
-			}
 			base.PostPreApplyDamage(ref dinfo, out absorbed);
-			if (dinfo.Def != DamageDefOf.EMP && dinfo.Def.harmsHealth)
-			{
-				absorbed = true;
-				health -= Mathf.RoundToInt(dinfo.Amount);
-				if (health <= 0)
+            if (pawn == null)
+            {
+				if (!absorbed)
 				{
-					health = 0;
-					destroyed = true;
-					parent.Kill(dinfo);
-				}
-			}
+                    lastDamageTick = Find.TickManager.TicksGame;
+                }
+                Thing instigator = dinfo.Instigator;
+                if (instigator != null && instigator.Map == parent.Map && parent is Building_RustedTurret turret && !turret.CurrentTarget.IsValid)
+                {
+                    SpawnPawn(parent.Position, parent.Map);
+                }
+                return;
+            }
+            else if (!absorbed && dinfo.Def.harmsHealth)
+            {
+                float damage = dinfo.Amount * pawn.GetStatValue(StatDefOf.IncomingDamageFactor);
+                dinfo.SetAmount(damage);
+                CompArmor.PlayWoundedVoiceSound(dinfo, pawn);
+                pawn.Drawer.Notify_DamageApplied(dinfo);
+                pawn.records.AddTo(RecordDefOf.DamageTaken, damage);
+                if (dinfo.Instigator is Pawn pawn2)
+                {
+                    pawn2.records.AddTo(RecordDefOf.DamageDealt, damage);
+                }
+                pawn.mindState.Notify_DamageTaken(dinfo);
+                pawn.GetLord()?.Notify_PawnDamaged(pawn, dinfo);
+                if (dinfo.Def.makesBlood && Rand.Chance(0.5f))
+                {
+                    pawn.health.DropBloodFilth();
+                }
+                absorbed = true;
+                health -= Mathf.RoundToInt(dinfo.Amount);
+                if (health <= 0)
+                {
+                    health = 0;
+                    destroyed = true;
+                    parent.Kill(dinfo);
+                }
+            }
 		}
+
+        public override void Notify_Killed(Map prevMap, DamageInfo? dinfo = null)
+        {
+            base.Notify_Killed(prevMap, dinfo);
+            Rust?.Kill(dinfo);
+        }
 
 		public override void PostExposeData()
 		{

@@ -52,9 +52,10 @@
 
       </rulesStrings>
       <rulesFiles>
-        <li>nat_prefix->Names/NAT_RustedSoldier_Prefix</li>
-        <li>nat_postfix->Names/NAT_RustedSoldier_Postfix</li>
-        <li>nat_solid->Names/NAT_RustedSoldier_Solid</li>
+        <li>nat_prefix->Names/NAT_Rust_Prefix</li>
+        <li>nat_postfix->Names/NAT_Rust_Postfix</li>
+        <li>nat_consonant->Names/NAT_Rust_Consonant</li>
+        <li>nat_vowel->Names/NAT_Rust_Vowel</li>
       </rulesFiles>
     </rulePack>
   </RulePackDef>
@@ -66,27 +67,11 @@
     </include>
     <rulePack>
       <rulesStrings>
-        <li>r_name(p=10)->[nat_prefix][nat_postfix]</li>
-        <li>r_name->[nat_solid]</li>
-        <li>r_name(p=6)->[nat_prefix][nat_postfix] [nnumber_sm]</li>
+        <li>r_name(p=10)->[nat_prefix][nat_vowel][nat_consonant]</li>
+        <li>r_name(p=6)->[nat_prefix][nat_vowel][nat_consonant] [nnumber_sm]</li>
+        <li>r_name(p=6)->[nat_prefix][nat_vowel][nat_consonant] [nnumber_sm]</li>
+        <li>r_name(p=2)->[nat_prefix][nat_vowel][nat_consonant][nat_postfix]</li>
       </rulesStrings>
-    </rulePack>
-  </RulePackDef>
-
-  <RulePackDef>
-    <defName>NAT_NamerRustedDumb</defName>
-    <include>
-      <li>NAT_NamerRustedPawn</li>
-    </include>
-    <rulePack>
-      <rulesStrings>
-        <li>r_name(p=10)->[nat_prefix][nat_postfix_dumb]</li>
-        <li>r_name(p=3)->[nat_solid]</li>
-        <li>r_name(p=6)->[nat_postfix][nat_prefix]</li>
-      </rulesStrings>
-      <rulesFiles>
-        <li>nat_postfix_dumb->Names/NAT_RustedSoldier_PostfixDumb</li>
-      </rulesFiles>
     </rulePack>
   </RulePackDef>
 
@@ -97,9 +82,9 @@
     </include>
     <rulePack>
       <rulesStrings>
-        <li>r_name(p=10)->[nat_prefix]-[nat_prefix][nat_postfix]</li>
-        <li>r_name(p=4)->[nat_prefix]-[nat_prefix][nat_postfix] [nnumber]</li>
-        <li>r_name(p=6)->[nat_prefix][nat_postfix] [nnumber]</li>
+        <li>r_name(p=10)->[nat_vowel][nat_consonant]-[nat_prefix][nat_vowel][nat_consonant][nat_postfix]</li>
+        <li>r_name(p=4)->[nat_vowel][nat_consonant]-[nat_prefix][nat_vowel][nat_consonant][nat_postfix] [nnumber]</li>
+        <li>r_name(p=6)->[nat_vowel][nat_consonant]-[nat_prefix][nat_vowel][nat_consonant] [nnumber]</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>
@@ -111,9 +96,7 @@
     </include>
     <rulePack>
       <rulesStrings>
-        <li>r_name(p=10)->[nat_prefix]-[nat_prefix][nat_postfix]</li>
-        <li>r_name(p=4)->[nat_prefix]-[nat_prefix][nat_postfix] [nnumber_mb]</li>
-        <li>r_name(p=6)->[nat_prefix][nat_postfix] [nnumber_mb]</li>
+        <li>r_name(p=10)->[nat_prefix][nat_vowel][nat_consonant]-[nat_prefix][nat_vowel][nat_consonant][nat_postfix] [nnumber_mb]</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>
