@@ -76,7 +76,9 @@ namespace NAT
 
 		public bool hasHead = false;
 
-		public DrawData drawData = new DrawData();
+        public bool hasCore = true;
+
+        public DrawData drawData = new DrawData();
 
 		public float headSize = 1f;
 

@@ -1,5 +1,6 @@
 ﻿using DelaunatorSharp;
 using Gilzoide.ManagedJobs;
+using HarmonyLib;
 using Ionic.Crc;
 using Ionic.Zlib;
 using JetBrains.Annotations;
@@ -284,7 +285,18 @@ namespace NAT
 
 		public override void SpawnSetup(Map map, bool respawningAfterLoad)
 		{
-			base.SpawnSetup(map, respawningAfterLoad);
+            if (Dead)
+            {
+				if (Comp.Props.hasCore)
+				{
+                    Log.Warning("Tried to spawn Dead RustedPawn " + this.ToStringSafe() + ". Replacing with core.");
+                    GenSpawn.Spawn(MakeCore(), base.Position, map);
+                    return;
+                }
+                Log.Warning("Tried to spawn Dead RustedPawn " + this.ToStringSafe() + ".");
+                return;
+            }
+            base.SpawnSetup(map, respawningAfterLoad);
 			if (!respawningAfterLoad)
 			{
 				Hediff hediff = health.hediffSet.GetFirstHediffOfDef(NATRADefOf.NAT_RustedRegeneration);
@@ -573,7 +585,7 @@ namespace NAT
 			IntVec3 pos = PositionHeld;
 			Map map = MapHeld;
 			bool isPlayer = EverControllable;
-			float chance = Comp.Props.isHumanlike ? this.GetStatValue(NATRADefOf.NAT_CoreDropChance) : 0f;
+			float chance = Comp.Props.hasCore ? this.GetStatValue(NATRADefOf.NAT_CoreDropChance) : 0f;
 			if(dinfo != null && dinfo.Value.Instigator == this)
 			{
 				chance = 1f;
@@ -606,14 +618,7 @@ namespace NAT
 			RustedCore core = null;
 			if (((map != null && pos.IsValid) || caravan != null) && Rand.Chance(chance))
             {
-				core = (RustedCore)ThingMaker.MakeThing(NATRADefOf.NAT_RustedCore);
-				core.Rust = this;
-				if (this.Discarded)
-				{
-					Log.Warning("New Anomaly Threats - " + LabelCap + " was discarded after core creation, fixing");
-					ForceSetStateToUnspawned();
-					DecrementMapIndex();
-				}
+				core = MakeCore();
 				if (caravan == null)
                 {
 					GenPlace.TryPlaceThing(core, pos, map, ThingPlaceMode.Near);
@@ -645,6 +650,19 @@ namespace NAT
 				Find.LetterStack.ReceiveLetter("Death".Translate() + ": " + (Name?.IsValid == true ? Name.ToStringFull : LabelCap), diedLetterText, LetterDefOf.Death, targets);
 			}
 		}
+
+		public RustedCore MakeCore()
+		{
+            RustedCore core = (RustedCore)ThingMaker.MakeThing(NATRADefOf.NAT_RustedCore);
+            core.Rust = this;
+            if (this.Discarded)
+            {
+                Log.Warning("New Anomaly Threats - " + LabelCap + " was discarded after core creation, fixing");
+                ForceSetStateToUnspawned();
+                DecrementMapIndex();
+            }
+			return core;
+        }
 
 		public override void PostApplyDamage(DamageInfo dinfo, float totalDamageDealt)
 		{
